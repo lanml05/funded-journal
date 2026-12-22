@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="sl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -190,8 +190,8 @@ h1,h2,h3{font-family:var(--f-display);font-weight:600;letter-spacing:-.01em;text
 
 /* ---------- dashboard ---------- */
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.kpi{display:flex;flex-direction:column;gap:6px;min-width:0;padding:15px 16px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
-.kpi .v{font:600 23px/1.15 var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi{container-type:inline-size;display:flex;flex-direction:column;gap:6px;min-width:0;padding:15px 16px 14px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.kpi .v{font:600 23px/1.15 var(--f-body);font-size:clamp(15px,13.6cqi,23px);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kpi .s{font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wl{display:flex;gap:2px;height:4px;border-radius:2px;overflow:hidden;background:var(--raise-2)}
 .wl i{display:block;height:100%}
@@ -522,7 +522,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 @media (max-width:560px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .kpi{padding:13px 14px 12px}
-  .kpi .v{font-size:19px}
+  .kpi .v{font-size:clamp(15px,13.6cqi,19px)}
   .bd-row{grid-template-columns:minmax(0,1fr) 32px minmax(0,1.3fr) 58px}
   .bd-row>:nth-child(5){display:none}
   .acc-dl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -595,7 +595,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 @keyframes introFade{from{opacity:0;transform:translateY(6px)}}
 @keyframes introLoad{from{transform:scaleX(0)}}
 /* ---------- today: check-in + trading light, similar trades ---------- */
-.today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start}
+.card.today{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:start}
 .today .light{display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:999px;background:var(--bg);border:1px solid var(--line-2)}
 .today .light i{display:block;width:16px;height:16px;border-radius:50%;background:var(--raise-2)}
 .today.r .light i.r{background:var(--loss);box-shadow:0 0 14px var(--loss)}
@@ -634,7 +634,7 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .em-img{display:block;width:100%;height:auto}
 .em-ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);box-shadow:0 0 0 1px rgba(0,0,0,.5);pointer-events:none}
 .em-shade{position:absolute;top:0;bottom:0;right:0;background:rgba(5,6,8,.62);pointer-events:none}
-.em-shade::after{content:"po vstopu · se ne primerja";position:absolute;top:10px;left:10px;font-size:11.5px;color:var(--text-2)}
+.em-shade::after{content:"after entry · not compared";position:absolute;top:10px;left:10px;font-size:11.5px;color:var(--text-2)}
 .td-img{position:relative}
 .entry-ln{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--accent);opacity:.9;pointer-events:none}
 .em-btn{white-space:nowrap;padding-top:12px}
@@ -661,7 +661,7 @@ button.sim-chart:hover img{border-color:var(--accent)}
 .sim-chart span,.sim-chart figcaption{font-size:11.5px;color:var(--text-2)}
 .sim-chart b.pos{color:var(--win)}.sim-chart b.neg{color:var(--loss)}
 .sim-mini{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--text-2)}
-@media (max-width:640px){.today{grid-template-columns:auto minmax(0,1fr)}.today-a{grid-column:1/-1}.ci-bands{grid-template-columns:minmax(0,1fr)}.ci-f{grid-template-columns:minmax(0,1fr) repeat(3,62px);font-size:12px}.sim-why{margin-left:8px}}
+@media (max-width:640px){.card.today{grid-template-columns:auto minmax(0,1fr)}.today-a{grid-column:1/-1}.ci-bands{grid-template-columns:minmax(0,1fr)}.ci-f{grid-template-columns:minmax(0,1fr) repeat(3,62px);font-size:12px}.sim-why{margin-left:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 
@@ -677,17 +677,17 @@ button.sim-chart:hover img{border-color:var(--accent)}
   </div>
 </div>
 <div class="app">
-  <aside class="side" aria-label="Glavni meni">
+  <aside class="side" aria-label="Main menu">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 30 30" aria-hidden="true"><rect class="bm-bg" width="30" height="30" rx="8"/><path class="bm-w" d="M9.5 6.5v17M15 9v13M20.5 5.5v14"/><rect class="bm-c" x="7.5" y="10" width="4" height="9" rx="1"/><rect class="bm-c" x="13" y="12.5" width="4" height="5.5" rx="1"/><rect class="bm-c" x="18.5" y="8" width="4" height="8" rx="1"/></svg>
-      <div><b>Funded Journal</b><small>dnevnik trejdov</small></div>
+      <div><b>Funded Journal</b><small>trading journal</small></div>
     </div>
     <nav class="nav">
-      <span class="lbl">Meni</span>
-      <button data-view="dashboard"><span data-ic="dash"></span>Pregled</button>
-      <button data-view="trades"><span data-ic="trades"></span>Trejdi</button>
-      <button data-view="calendar"><span data-ic="cal"></span>Koledar</button>
-      <button data-view="accounts"><span data-ic="acc"></span>Računi</button>
+      <span class="lbl">Menu</span>
+      <button data-view="dashboard"><span data-ic="dash"></span>Overview</button>
+      <button data-view="trades"><span data-ic="trades"></span>Trades</button>
+      <button data-view="calendar"><span data-ic="cal"></span>Calendar</button>
+      <button data-view="accounts"><span data-ic="acc"></span>Accounts</button>
     </nav>
     <div class="side-foot">
       <div id="sideCard"></div>
@@ -698,22 +698,22 @@ button.sim-chart:hover img{border-color:var(--accent)}
   <main class="main" id="main">
     <header class="top">
       <div>
-        <h1 id="pageTitle">Pregled</h1>
-        <p id="pageSub">Nalagam…</p>
+        <h1 id="pageTitle">Overview</h1>
+        <p id="pageSub">Loading…</p>
       </div>
       <div class="top-actions">
-        <label class="acc-sel" id="accWrap" hidden><span class="sr">Aktivni račun</span><select id="accSel"></select></label>
-        <button class="btn primary" id="newTradeBtn" data-act="new-trade" title="Nov trejd (N)"><span data-ic="plus"></span><span class="btn-new-lbl">Nov trejd</span></button>
+        <label class="acc-sel" id="accWrap" hidden><span class="sr">Active account</span><select id="accSel"></select></label>
+        <button class="btn primary" id="newTradeBtn" data-act="new-trade" title="New trade (N)"><span data-ic="plus"></span><span class="btn-new-lbl">New trade</span></button>
       </div>
     </header>
     <div class="view" id="view"></div>
   </main>
 
-  <nav class="tabbar" aria-label="Meni">
-    <button data-view="dashboard"><span data-ic="dash"></span>Pregled</button>
-    <button data-view="trades"><span data-ic="trades"></span>Trejdi</button>
-    <button data-view="calendar"><span data-ic="cal"></span>Koledar</button>
-    <button data-view="accounts"><span data-ic="acc"></span>Računi</button>
+  <nav class="tabbar" aria-label="Menu">
+    <button data-view="dashboard"><span data-ic="dash"></span>Overview</button>
+    <button data-view="trades"><span data-ic="trades"></span>Trades</button>
+    <button data-view="calendar"><span data-ic="cal"></span>Calendar</button>
+    <button data-view="accounts"><span data-ic="acc"></span>Accounts</button>
   </nav>
 </div>
 <div id="layers"></div>
@@ -726,16 +726,20 @@ button.sim-chart:hover img{border-color:var(--accent)}
 /* ---------- constants ---------- */
 const GRADES=['A+','A','B+','B'];
 const SESSIONS=['Asia','London','New York'];
-const PHASES=['Challenge','Verification','Funded','Osebni'];
+const PHASES=['Challenge','Verification','Funded','Personal'];
 const CUR={USD:'$',EUR:'€',GBP:'£'};
-const SYMBOLS=['EURUSD','GBPUSD','USDJPY','XAUUSD','NAS100','US30','SPX500','GBPJPY','AUDUSD','USDCAD','USDCHF','EURJPY','BTCUSD'];
-const VIEWS={dashboard:'Pregled',trades:'Trejdi',calendar:'Koledar',accounts:'Računi'};
+const SYMBOLS=['MNQ','MGC','NQ','GC','MES','ES','EURUSD','GBPUSD','USDJPY','XAUUSD','NAS100','US30','SPX500','GBPJPY','AUDUSD','USDCAD','USDCHF','EURJPY','BTCUSD'];
+const VIEWS={dashboard:'Overview',trades:'Trades',calendar:'Calendar',accounts:'Accounts'};
 const IMG_TYPES=['image/png','image/jpeg','image/webp','image/gif'];
 const MAX_IMG=20*1024*1024;
-const WEEKDAYS=['Pon','Tor','Sre','Čet','Pet','Sob','Ned'];
-const CONFLUENCES=['Liquidity sweep','HTF trend','Trend','SMT divergenca','FVG','Order block','Breaker block','MSS / BOS','Premium / Discount','Killzone','EQH / EQL','News'];
+const WEEKDAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const CONFLUENCES=['Liquidity sweep','HTF trend','Trend','SMT divergence','FVG','Order block','Breaker block','MSS / BOS','Premium / Discount','Killzone','EQH / EQL','News'];
 const TTYPES=[['reversal','Reversal'],['continuation','Continuation']];
-const MISTAKES=['FOMO','Revenge trade','Brez potrditve','Prezgoden vstop','Premaknil SL','Prezgoden izhod','Prevelik risk','Proti HTF trendu'];
+const MISTAKES=['FOMO','Revenge trade','No confirmation','Early entry','Moved SL','Early exit','Risk too big','Against HTF trend'];
+// entries saved before the English version used Slovenian values: read them as English
+const OLD_WORDS={'Osebni':'Personal','Brez potrditve':'No confirmation','Prezgoden vstop':'Early entry','Premaknil SL':'Moved SL','Prezgoden izhod':'Early exit','Prevelik risk':'Risk too big','Proti HTF trendu':'Against HTF trend','SMT divergenca':'SMT divergence'};
+const word=v=>Object.prototype.hasOwnProperty.call(OLD_WORDS,v)?OLD_WORDS[v]:v;
+function upgrade(d){if(!d||typeof d!=='object')return d;if(d.phase)d.phase=word(d.phase);if(Array.isArray(d.mistakes))d.mistakes=d.mistakes.map(word);if(Array.isArray(d.confluences))d.confluences=d.confluences.map(word);return d;}
 
 const ICON={
   dash:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.5"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.5"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.5"/></svg>',
@@ -768,10 +772,10 @@ const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parseKey=k=>{const p=String(k||'').split('-').map(Number);return new Date(p[0]||2000,(p[1]||1)-1,p[2]||1);};
 const todayKey=()=>dkey(new Date());
 const nowTime=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes());};
-const fDay=new Intl.DateTimeFormat('sl-SI',{day:'numeric',month:'short'});
-const fDayY=new Intl.DateTimeFormat('sl-SI',{day:'numeric',month:'short',year:'numeric'});
-const fLong=new Intl.DateTimeFormat('sl-SI',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-const fMonth=new Intl.DateTimeFormat('sl-SI',{month:'long',year:'numeric'});
+const fDay=new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short'});
+const fDayY=new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric'});
+const fLong=new Intl.DateTimeFormat('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const fMonth=new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'});
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const fmtDate=(k,y)=>k?(y?fDayY:fDay).format(parseKey(k)):'—';
 const trimZeros=s=>s.indexOf('.')<0?s:s.replace(/0+$/,'').replace(/\.$/,'');
@@ -784,8 +788,8 @@ const pct=v=>v==null||!Number.isFinite(v)?'—':trimZeros((v*100).toFixed(1))+'%
 const pctS=v=>v==null||!Number.isFinite(v)?'—':(v>0?'+':v<0?'−':'')+trimZeros(Math.abs(v*100).toFixed(2))+'%';
 const sgn=v=>v>0?'pos':v<0?'neg':'';
 const sev=p=>p>=.8?'loss':p>=.5?'warn':'ok';
-function plural(n){const m=n%100;return m===1?'trejd':m===2?'trejda':(m===3||m===4)?'trejdi':'trejdov';}
-function pluralDays(n){const m=n%100;return m===1?'dan':m===2?'dneva':(m===3||m===4)?'dnevi':'dni';}
+function plural(n){return n===1?'trade':'trades';}
+function pluralDays(n){return n===1?'day':'days';}
 const gradeCls=g=>({'A+':'g-ap','A':'g-a','B+':'g-bp','B':'g-b'})[g]||'g-none';
 const gradeBadge=g=>`<span class="grade ${gradeCls(g)}">${esc(g||'—')}</span>`;
 const resPill=r=>r?`<span class="res ${esc(r)}">${({win:'Win',loss:'Loss',be:'BE',missed:'Edged'})[r]||esc(r)}</span>`:'<span class="dim">—</span>';
@@ -797,16 +801,16 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.par
 let toastT=0;
 function toast(msg,kind){const el=$('#toast');el.textContent=msg;el.className='toast show'+(kind?' '+kind:'');clearTimeout(toastT);toastT=setTimeout(()=>{el.className='toast';},kind==='err'?6000:2600);}
 function errMsg(e){const c=e&&e.code;return ({
-  quota_exceeded:'Shramba je polna. Izbriši stare trejde ali slike in poskusi znova.',
-  quota_or_state:'Prostor za slike je poln. Izbriši nekaj starih slik in poskusi znova.',
-  too_large:'Slika je večja od 20 MB. Zmanjšaj jo in poskusi znova.',
-  unsupported_type:'Ta vrsta datoteke ni podprta. Uporabi PNG, JPG, WebP ali GIF.',
-  rate_limited:'Preveč zahtev naenkrat. Počakaj nekaj sekund in poskusi znova.',
-  resource_exhausted:'Preveč zahtev naenkrat. Počakaj nekaj sekund in poskusi znova.',
-  not_granted:'Nimaš dovoljenja za shranjevanje v ta dnevnik.',
-  invalid_argument:'Nimaš dovoljenja za shranjevanje v ta dnevnik.',
-  upstream_auth:'Seja je potekla. Osveži stran in se znova prijavi.'
-})[c]||('Shranjevanje ni uspelo'+(c?' ('+c+')':'')+'. Poskusi znova.');}
+  quota_exceeded:'Storage is full. Delete old trades or images and try again.',
+  quota_or_state:'Image storage is full. Delete some old images and try again.',
+  too_large:'The image is larger than 20 MB. Make it smaller and try again.',
+  unsupported_type:'This file type isn’t supported. Use PNG, JPG, WebP or GIF.',
+  rate_limited:'Too many requests at once. Wait a few seconds and try again.',
+  resource_exhausted:'Too many requests at once. Wait a few seconds and try again.',
+  not_granted:'You don’t have permission to save to this journal.',
+  invalid_argument:'You don’t have permission to save to this journal.',
+  upstream_auth:'Your session expired. Refresh the page and sign in again.'
+})[c]||('Saving failed'+(c?' ('+c+')':'')+'. Try again.');}
 async function withRetry(fn){try{return await fn();}catch(e){if(e&&(e.code==='unavailable'||e.code==='store_unavailable')){await new Promise(r=>setTimeout(r,400+Math.random()*600));return await fn();}throw e;}}
 
 /* ---------- storage: claude.ai db + assets, IndexedDB fallback ---------- */
@@ -835,7 +839,7 @@ const Store={
     try{
       await IDB.open();this.idbOk=true;
       const rows=await IDB.all('docs');
-      rows.forEach(([k,v])=>{const i=String(k).indexOf('/');const c=String(k).slice(0,i),id=String(k).slice(i+1);if(this.mem[c])this.mem[c].set(id,v);});
+      rows.forEach(([k,v])=>{const i=String(k).indexOf('/');const c=String(k).slice(0,i),id=String(k).slice(i+1);if(this.mem[c])this.mem[c].set(id,upgrade(v));});
     }catch(e){this.idbOk=false;}
   },
   get canUpload(){return this.mode==='cloud'?!!this.assets:this.mode==='local';},
@@ -844,7 +848,7 @@ const Store={
     if(this.mode==='cloud'){
       return this.db.collection(c).onSnapshot(
         snap=>cb(snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}))),
-        err=>{toast('Povezava s shrambo je prekinjena'+(err&&err.code?' ('+err.code+')':'')+'. Osveži stran.','err');}
+        err=>{toast('Lost the connection to storage'+(err&&err.code?' ('+err.code+')':'')+'. Refresh the page.','err');}
       );
     }
     this.subs[c].push(cb);cb(this._list(c));return ()=>{};
@@ -945,7 +949,7 @@ function rules(a,st){
 function groupStats(T,key,fb){
   T=T.filter(t=>t.result!=='missed');
   const f=typeof key==='function'?key:(t=>t[key]);const m=new Map();
-  for(const t of T){const k=f(t)||fb||'Brez setupa';let g=m.get(k);if(!g){g={k,n:0,w:0,l:0,be:0,r:0,pnl:0};m.set(k,g);}g.n++;g[t.result==='win'?'w':t.result==='loss'?'l':'be']++;g.r+=num(t.r);g.pnl+=num(t.pnl);}
+  for(const t of T){const k=f(t)||fb||'No setup';let g=m.get(k);if(!g){g={k,n:0,w:0,l:0,be:0,r:0,pnl:0};m.set(k,g);}g.n++;g[t.result==='win'?'w':t.result==='loss'?'l':'be']++;g.r+=num(t.r);g.pnl+=num(t.pnl);}
   return m;
 }
 function niceTicks(lo,hi,n){
@@ -975,7 +979,7 @@ function closeLayer(L){
 }
 function askConfirm(o){
   return new Promise(res=>{
-    const L=openLayer(`<div class="modal sm" role="alertdialog" aria-modal="true" aria-labelledby="cf-t"><div class="m-b"><h3 class="cf-title" id="cf-t">${esc(o.title)}</h3><p class="cf-body">${esc(o.body)}</p></div><div class="m-f end"><button class="btn ghost" data-cf="0">Prekliči</button><button class="btn ${o.danger===false?'primary':'danger-solid'}" data-cf="1" autofocus>${esc(o.yes||'Izbriši')}</button></div></div>`,{cls:'center',onClose:()=>res(false)});
+    const L=openLayer(`<div class="modal sm" role="alertdialog" aria-modal="true" aria-labelledby="cf-t"><div class="m-b"><h3 class="cf-title" id="cf-t">${esc(o.title)}</h3><p class="cf-body">${esc(o.body)}</p></div><div class="m-f end"><button class="btn ghost" data-cf="0">Cancel</button><button class="btn ${o.danger===false?'primary':'danger-solid'}" data-cf="1" autofocus>${esc(o.yes||'Delete')}</button></div></div>`,{cls:'center',onClose:()=>res(false)});
     L.addEventListener('click',e=>{const b=e.target.closest('[data-cf]');if(!b)return;L._onClose=null;closeLayer(L);res(b.dataset.cf==='1');});
   });
 }
@@ -993,7 +997,7 @@ function swap(el,html){
 function renderNow(){
   if(S.loaded.accounts)ensureActive();renderShell();
   const el=$('#view');
-  if(!ready()){swap(el,'<div class="loading"><span class="spin"></span>Nalagam dnevnik…</div>');return;}
+  if(!ready()){swap(el,'<div class="loading"><span class="spin"></span>Loading journal…</div>');return;}
   const fn={dashboard:vDashboard,trades:vTrades,calendar:vCalendar,accounts:vAccounts}[S.view]||vDashboard;
   swap(el,banners()+fn());
   if(S.view==='dashboard')mountChart();
@@ -1003,9 +1007,9 @@ function renderShell(){
   $$('[data-view]').forEach(b=>{const on=b.dataset.view===S.view;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
   $('#pageTitle').textContent=VIEWS[S.view];
   const a=acc();
-  $('#pageSub').textContent=a?[a.name,a.firm,a.phase,money(a.size,a,{dec:0})].filter(Boolean).join(' · '):(ready()?'Dodaj svoj prvi funded račun':'Nalagam…');
+  $('#pageSub').textContent=a?[a.name,a.firm,a.phase,money(a.size,a,{dec:0})].filter(Boolean).join(' · '):(ready()?'Add your first funded account':'Loading…');
   const sel=$('#accSel');
-  const opts=sortedAccounts().map(x=>`<option value="${esc(x.id)}">${esc(x.name||'Račun')}</option>`).join('')+'<option value="__new">+ Nov račun…</option>';
+  const opts=sortedAccounts().map(x=>`<option value="${esc(x.id)}">${esc(x.name||'Account')}</option>`).join('')+'<option value="__new">+ New account…</option>';
   if(sel._last!==opts){sel.innerHTML=opts;sel._last=opts;}
   if(a)sel.value=a.id;
   $('#accWrap').hidden=!S.accounts.length;
@@ -1014,11 +1018,11 @@ function renderShell(){
   $('#sync').innerHTML=syncHTML();
 }
 function syncHTML(){
-  if(S.mode==='loading')return '<span class="dot"></span><span><b>Povezujem…</b></span>';
-  if(S.mode==='cloud')return '<span class="dot ok"></span><span><b>Shranjeno v oblaku</b><small>Podatki ostanejo tudi po izklopu računalnika.</small></span>';
-  if(Store.idbOk&&APP)return '<span class="dot ok"></span><span><b>Shranjeno na tem računalniku</b><small>Ostane tudi po izklopu. Občasno shrani kopijo v Računih.</small></span>';
-  if(Store.idbOk)return '<span class="dot warn"></span><span><b>Shranjeno v tem brskalniku</b><small>Odpri dnevnik na claude.ai za shranjevanje v oblak.</small></span>';
-  return '<span class="dot bad"></span><span><b>Shranjevanje ni na voljo</b><small>Podatki se izgubijo, ko zapreš stran.</small></span>';
+  if(S.mode==='loading')return '<span class="dot"></span><span><b>Connecting…</b></span>';
+  if(S.mode==='cloud')return '<span class="dot ok"></span><span><b>Saved in the cloud</b><small>Your data stays after you turn the computer off.</small></span>';
+  if(Store.idbOk&&APP)return '<span class="dot ok"></span><span><b>Saved on this device</b><small>Stays after shutdown. Save a backup now and then in Accounts.</small></span>';
+  if(Store.idbOk)return '<span class="dot warn"></span><span><b>Saved in this browser</b><small>Open the journal on claude.ai to save in the cloud.</small></span>';
+  return '<span class="dot bad"></span><span><b>Saving isn’t available</b><small>Your data is lost when you close the page.</small></span>';
 }
 function miniMeter(label,val,p,kind){return `<div class="mm"><div class="mm-top"><span>${label}</span><b>${val}</b></div><div class="meter ${kind}"><i style="width:${(p*100).toFixed(1)}%"></i></div></div>`;}
 function sideCard(){
@@ -1034,20 +1038,20 @@ function banners(){
   let h='';
   if(S.mode==='local'&&APP&&Store.idbOk&&S.view==='dashboard'&&S.trades.some(t=>!t.example)){
     const last=num(LS.get('fj.lastBackup',0)),days=last?Math.floor((Date.now()-last)/864e5):null;
-    if(days==null||days>=14)h+=`<div class="banner"><p><b>Shrani varnostno kopijo.</b> Journal je shranjen samo na tem računalniku. ${days==null?'Kopije še nisi naredil.':`Zadnja kopija je stara ${days} dni.`} Shrani jo na USB ali v Google Drive.</p><div class="banner-act"><button class="btn sm" data-act="export" data-v="json">Shrani kopijo</button></div></div>`;
+    if(days==null||days>=14)h+=`<div class="banner"><p><b>Save a backup.</b> Your journal is stored only on this device. ${days==null?'You haven’t made a backup yet.':`Your last backup is ${days} days old.`} Keep it on a USB stick or in Google Drive.</p><div class="banner-act"><button class="btn sm" data-act="export" data-v="json">Save backup</button></div></div>`;
   }
   if(S.mode==='local'&&!(APP&&Store.idbOk)){
-    h+=Store.idbOk?'<div class="banner warn"><p><b>Ta kopija teče izven Claude.</b> Trejdi in slike se shranijo samo v ta brskalnik. Odpri dnevnik na claude.ai, da se shranijo v oblak in so na voljo na vseh napravah.</p></div>'
-      :'<div class="banner warn"><p><b>Shranjevanje ni na voljo.</b> Ta brskalnik ne dovoli shranjevanja, zato se podatki izgubijo ob zaprtju strani.</p></div>';
+    h+=Store.idbOk?'<div class="banner warn"><p><b>This copy runs outside Claude.</b> Trades and images are saved only in this browser. Open the journal on claude.ai to keep them in the cloud on all your devices.</p></div>'
+      :'<div class="banner warn"><p><b>Saving isn’t available.</b> This browser doesn’t allow storage, so your data is lost when you close the page.</p></div>';
   }
   const exT=S.trades.filter(t=>t.example).length,exA=S.accounts.filter(a=>a.example).length;
   if(exT||exA){
-    h+=`<div class="banner"><p><b>To so primeri.</b> Račun in ${exT} ${plural(exT)} so tu samo zato, da vidiš, kako dnevnik deluje. Ko si ga ogledaš, primere izbriši in dodaj svoj funded račun.</p><div class="banner-act"><button class="btn sm" data-act="new-account">${ICON.plus}Dodaj svoj račun</button><button class="btn sm danger" data-act="clear-examples">${ICON.trash}Izbriši primere</button></div></div>`;
+    h+=`<div class="banner"><p><b>These are examples.</b> The account and ${exT} ${plural(exT)} are only here to show how the journal works. When you’ve had a look, delete them and add your funded account.</p><div class="banner-act"><button class="btn sm" data-act="new-account">${ICON.plus}Add your account</button><button class="btn sm danger" data-act="clear-examples">${ICON.trash}Delete examples</button></div></div>`;
   }
   return h;
 }
 function emptyAccounts(){
-  return `<div class="empty">${BRAND}<h2>Začni s svojim funded računom</h2><p>Vpiši prop firmo, velikost računa, koliko lahko riskaš na trejd in pravila: dnevno izgubo, max drawdown in profit target. Nato dodajaš trejde s slikami, razlogom za vstop in oceno setupa.</p><div class="banner-act"><button class="btn primary" data-act="new-account">${ICON.plus}Dodaj račun</button><label class="btn ghost" for="importFile">Naloži varnostno kopijo</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>`;
+  return `<div class="empty">${BRAND}<h2>Start with your funded account</h2><p>Enter the prop firm, account size, how much you can risk per trade and the rules: daily loss, max drawdown and profit target. Then add trades with screenshots, the reason for entry and a setup grade.</p><div class="banner-act"><button class="btn primary" data-act="new-account">${ICON.plus}Add account</button><label class="btn ghost" for="importFile">Load a backup</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></div>`;
 }
 
 /* dashboard */
@@ -1060,23 +1064,23 @@ function vDashboard(){
   const wl=`<div class="wl" aria-hidden="true"><i class="w" style="width:${st.w/dec*100}%"></i><i class="l" style="width:${st.l/dec*100}%"></i><i class="b" style="width:${st.be/dec*100}%"></i></div>`;
   const pf=st.pf==null?'—':st.pf===Infinity?'∞':st.pf.toFixed(2);
   const kpis=`<div class="kpis">
-    ${kpi('Stanje računa',money(st.balance,a),`<span class="${sgn(st.net)}">${pctS(st.size?st.net/st.size:null)}</span> od ${money(st.size,a,{dec:0})}`)}
-    ${kpi('Neto P&amp;L',money(st.net,a,{sign:true}),`${st.n} ${plural(st.n)}`,sgn(st.net))}
+    ${kpi('Account balance',money(st.balance,a),`<span class="${sgn(st.net)}">${pctS(st.size?st.net/st.size:null)}</span> of ${money(st.size,a,{dec:0})}`)}
+    ${kpi('Net P&amp;L',money(st.net,a,{sign:true}),`${st.n} ${plural(st.n)}`,sgn(st.net))}
     ${kpi('Win rate',pct(st.winRate),`${st.w}W · ${st.l}L · ${st.be}BE${st.missed?` · ${st.missed} edged`:''}`,'',wl)}
-    ${kpi('Povp. R:R',fmtRR(st.avgRR),'planiran na trejd')}
-    ${kpi('Expectancy',st.avgR==null?'—':fmtR(st.avgR),'povprečen R na trejd',st.avgR==null?'':sgn(st.avgR))}
-    ${kpi('Profit factor',pf,`dobiček ${moneyK(st.gp,a).replace('+','')} · izguba ${moneyK(st.gl,a).replace('+','')}`)}
+    ${kpi('Avg. R:R',fmtRR(st.avgRR),'planned per trade')}
+    ${kpi('Expectancy',st.avgR==null?'—':fmtR(st.avgR),'average R per trade',st.avgR==null?'':sgn(st.avgR))}
+    ${kpi('Profit factor',pf,`profit ${moneyK(st.gp,a).replace('+','')} · loss ${moneyK(st.gl,a).replace('+','')}`)}
   </div>`;
-  const tgt=r.target?meter('Profit target',`${money(Math.max(0,st.net),a,{dec:0})} / ${money(r.target.amt,a,{dec:0})}`,r.target.p,'win',r.target.left>0?`Do cilja še ${money(r.target.left,a,{dec:0})}`:'Cilj dosežen'):'';
-  const dd=r.dd?meter('Max drawdown',`${money(r.dd.used,a,{dec:0})} / ${money(r.dd.lim,a,{dec:0})}`,r.dd.p,sev(r.dd.p),`Meja ${money(r.dd.floor,a,{dec:0})} · do nje še ${money(r.dd.left,a,{dec:0})}`):'';
-  const daily=r.daily?meter('Dnevna izguba · najslabši dan',`${money(Math.max(0,-r.daily.worst),a,{dec:0})} / ${money(r.daily.lim,a,{dec:0})}`,r.daily.p,sev(r.daily.p),r.daily.breaches?`<span class="neg">${r.daily.breaches} ${pluralDays(r.daily.breaches)} čez dnevni limit</span>`:'Noben dan ni presegel limita'):'';
+  const tgt=r.target?meter('Profit target',`${money(Math.max(0,st.net),a,{dec:0})} / ${money(r.target.amt,a,{dec:0})}`,r.target.p,'win',r.target.left>0?`${money(r.target.left,a,{dec:0})} to go`:'Target reached'):'';
+  const dd=r.dd?meter('Max drawdown',`${money(r.dd.used,a,{dec:0})} / ${money(r.dd.lim,a,{dec:0})}`,r.dd.p,sev(r.dd.p),`Floor ${money(r.dd.floor,a,{dec:0})} · ${money(r.dd.left,a,{dec:0})} away`):'';
+  const daily=r.daily?meter('Daily loss · worst day',`${money(Math.max(0,-r.daily.worst),a,{dec:0})} / ${money(r.daily.lim,a,{dec:0})}`,r.daily.p,sev(r.daily.p),r.daily.breaches?`<span class="neg">${r.daily.breaches} ${pluralDays(r.daily.breaches)} over the daily limit</span>`:'No day went over the limit'):'';
   const streak=st.streak?`${st.streak}${st.sType==='win'?'W':'L'}`:'—';
-  const rulesCard=`<section class="card"><header class="card-h"><h2>Pravila računa</h2>${a.phase?`<span class="tag">${esc(a.phase)}</span>`:''}</header><div class="rules-b">${tgt}${dd}${daily}
-    <div class="facts"><div><span class="lbl">Risk na trejd</span><b>${trimZeros(num(a.riskPct).toFixed(2))}% · ${money(r.riskAmt,a,{dec:0})}</b></div><div><span class="lbl">Ciljni R:R</span><b>${fmtRR(a.defaultRR)}</b></div><div><span class="lbl">Sledil planu</span><b>${pct(st.planRate)}</b></div><div><span class="lbl">Trenutni niz</span><b class="${st.sType==='win'?'pos':st.sType==='loss'?'neg':''}">${streak}</b></div></div>
+  const rulesCard=`<section class="card"><header class="card-h"><h2>Account rules</h2>${a.phase?`<span class="tag">${esc(a.phase)}</span>`:''}</header><div class="rules-b">${tgt}${dd}${daily}
+    <div class="facts"><div><span class="lbl">Risk per trade</span><b>${trimZeros(num(a.riskPct).toFixed(2))}% · ${money(r.riskAmt,a,{dec:0})}</b></div><div><span class="lbl">Target R:R</span><b>${fmtRR(a.defaultRR)}</b></div><div><span class="lbl">Followed plan</span><b>${pct(st.planRate)}</b></div><div><span class="lbl">Current streak</span><b class="${st.sType==='win'?'pos':st.sType==='loss'?'neg':''}">${streak}</b></div></div>
   </div></section>`;
   return `${todayCard(a)}${kpis}
   <div class="row r-main">
-    <section class="card"><header class="card-h"><h2>Equity krivulja</h2><span class="muted">${st.n} ${plural(st.n)} · najnižje ${money(st.low,a,{dec:0})}</span></header><div class="chart" id="eqChart"></div></section>
+    <section class="card"><header class="card-h"><h2>Equity curve</h2><span class="muted">${st.n} ${plural(st.n)} · lowest ${money(st.low,a,{dec:0})}</span></header><div class="chart" id="eqChart"></div></section>
     ${rulesCard}
   </div>
   <div class="row r-sub">${breakdown(a,T)}${recent(a,T)}</div>
@@ -1086,12 +1090,12 @@ function vDashboard(){
 }
 /* ---------- morning check-in + "may I trade today?" light ---------- */
 const CI_Q=[
-  ['sleep','Kako si spal?',['Grozno','Slabo','OK','Dobro','Odlično'],'Spanec'],
-  ['energy','Koliko energije imaš?',['Prazen','Utrujen','OK','Dober','Poln'],'Energija'],
-  ['mood','Kakšno je razpoloženje?',['Grozno','Slabo','OK','Dobro','Odlično'],'Razpoloženje'],
-  ['calm','Kako miren si?',['Pod stresom','Napet','OK','Miren','Zen'],'Mirnost']
+  ['sleep','How did you sleep?',['Awful','Bad','OK','Good','Great'],'Sleep'],
+  ['energy','How much energy do you have?',['Empty','Tired','OK','Good','Full'],'Energy'],
+  ['mood','How is your mood?',['Awful','Bad','OK','Good','Great'],'Mood'],
+  ['calm','How calm are you?',['Stressed','Tense','OK','Calm','Zen'],'Calm']
 ];
-const CI_BAND={good:'Dobra forma (70+)',mid:'Srednja forma (50–69)',bad:'Slaba forma (pod 50)'};
+const CI_BAND={good:'Good shape (70+)',mid:'Average shape (50–69)',bad:'Poor shape (under 50)'};
 function ciScore(c){if(!c)return null;let s=0;for(const [k] of CI_Q)s+=Math.min(5,Math.max(1,num(c[k])||3));let v=Math.round((s-4)/16*100);if(c.ate===false)v-=10;return Math.max(0,Math.min(100,v));}
 const ciOf=date=>S.checkins.find(c=>c.id===date)||null;
 const ciBand=s=>s==null?null:s>=70?'good':s>=50?'mid':'bad';
@@ -1103,71 +1107,71 @@ function ciDays(a){
 function bandStats(rows){const g={days:rows.length,pnl:0,w:0,l:0};for(const r of rows){g.pnl+=r.pnl;g.w+=r.w;g.l+=r.l;}g.avg=g.days?g.pnl/g.days:0;g.wr=(g.w+g.l)?g.w/(g.w+g.l):null;return g;}
 function tradingLight(a){
   const today=todayKey(),c=ciOf(today),R=[];let lvl=0;const up=(l,t)=>{R.push({l,t});if(l>lvl)lvl=l;};
-  if(!c)return {lvl:-1,sc:null,reasons:[{l:-1,t:'Najprej izpolni jutranji check-in. Traja 30 sekund.'}]};
+  if(!c)return {lvl:-1,sc:null,reasons:[{l:-1,t:'Fill in the morning check-in first. It takes 30 seconds.'}]};
   const sc=ciScore(c);
-  if(sc<45)up(2,`Check-in ${sc}/100: danes nisi v formi.`);else if(sc<65)up(1,`Check-in ${sc}/100: forma je srednja.`);
-  if(num(c.sleep)<=2)up(1,'Slabo si spal: hitreje narediš napako.');
-  if(num(c.calm)<=2)up(1,'Pod stresom si: večja možnost za FOMO in revenge trejd.');
-  if(c.ate===false)up(1,'Nisi jedel: najprej pojej nekaj.');
+  if(sc<45)up(2,`Check-in ${sc}/100: you’re not in shape today.`);else if(sc<65)up(1,`Check-in ${sc}/100: average shape.`);
+  if(num(c.sleep)<=2)up(1,'You slept badly: mistakes come faster.');
+  if(num(c.calm)<=2)up(1,'You’re stressed: higher chance of FOMO and revenge trades.');
+  if(c.ate===false)up(1,'You haven’t eaten: eat something first.');
   if(a){
     const st=stats(a,accTrades(a.id)),r=rules(a,st),td=st.days.get(today);
     if(td){
-      if(st.dailyLimit>0&&-td.pnl>=st.dailyLimit*.8)up(2,`Danes si že ${money(td.pnl,a,{sign:true,dec:0})}, blizu dnevnega limita.`);
+      if(st.dailyLimit>0&&-td.pnl>=st.dailyLimit*.8)up(2,`You’re already at ${money(td.pnl,a,{sign:true,dec:0})} today, close to the daily limit.`);
       const dec=st.sorted.filter(t=>t.date===today&&(t.result==='win'||t.result==='loss'));
-      if(dec.length>=2&&dec.slice(-2).every(t=>t.result==='loss'))up(2,'Danes 2 izgubi zapored. Stop za danes.');
-      if(td.n>=4)up(1,`Danes že ${td.n} ${plural(td.n)}: pazi na overtrading.`);
+      if(dec.length>=2&&dec.slice(-2).every(t=>t.result==='loss'))up(2,'2 losses in a row today. Stop for the day.');
+      if(td.n>=4)up(1,`Already ${td.n} ${plural(td.n)} today: watch for overtrading.`);
     }
     const prev=Array.from(st.days.keys()).filter(k=>k<today).sort().pop();
     if(prev){
-      const pd=st.days.get(prev),bad=st.sorted.some(t=>t.date===prev&&(t.mistakes||[]).some(m=>m==='Revenge trade'||m==='FOMO'||m==='Prevelik risk'));
-      if(pd.pnl<0&&(bad||(st.dailyLimit>0&&-pd.pnl>=st.dailyLimit*.5)))up(1,`Zadnji trading dan (${fmtDate(prev)}) je bil ${money(pd.pnl,a,{sign:true,dec:0})}${bad?' z napakami':''}. Ne lovi izgube nazaj.`);
+      const pd=st.days.get(prev),bad=st.sorted.some(t=>t.date===prev&&(t.mistakes||[]).some(m=>m==='Revenge trade'||m==='FOMO'||m==='Risk too big'));
+      if(pd.pnl<0&&(bad||(st.dailyLimit>0&&-pd.pnl>=st.dailyLimit*.5)))up(1,`Your last trading day (${fmtDate(prev)}) was ${money(pd.pnl,a,{sign:true,dec:0})}${bad?' with mistakes':''}. Don’t chase the loss.`);
     }
-    if(r.dd){if(r.dd.p>=.9)up(2,`Do drawdown meje samo še ${money(r.dd.left,a,{dec:0})}.`);else if(r.dd.p>=.75)up(1,`Do drawdown meje še ${money(r.dd.left,a,{dec:0})}: zmanjšaj risk.`);}
+    if(r.dd){if(r.dd.p>=.9)up(2,`Only ${money(r.dd.left,a,{dec:0})} left to the drawdown limit.`);else if(r.dd.p>=.75)up(1,`${money(r.dd.left,a,{dec:0})} left to the drawdown limit: reduce your risk.`);}
     const band=ciBand(sc),hist=ciDays(a).filter(x=>x.date!==today&&ciBand(x.score)===band);
-    if(hist.length>=3){const g=bandStats(hist);if(g.avg<0)up(1,`Na dneve s takim check-inom si v povprečju ${money(g.avg,a,{sign:true,dec:0})} na dan (${g.days} ${pluralDays(g.days)}).`);}
+    if(hist.length>=3){const g=bandStats(hist);if(g.avg<0)up(1,`On days with a check-in like this you average ${money(g.avg,a,{sign:true,dec:0})} a day (${g.days} ${pluralDays(g.days)}).`);}
   }
-  if(!R.length)R.push({l:0,t:'Check-in je dober, pravila računa so v redu.'});
+  if(!R.length)R.push({l:0,t:'Your check-in is good and the account rules are fine.'});
   return {lvl,sc,reasons:R};
 }
-const LIGHT_TXT=[['Lahko tradaš','Drži se plana in samo svojih setupov.'],['Previdno','Samo A+ setupi, manjši risk, največ 2 trejda.'],['Danes ne tradaj','Samo opazuj trg ali vadi v MNQ Replay.']];
+const LIGHT_TXT=[['You can trade','Stick to the plan and only your own setups.'],['Careful','A+ setups only, smaller risk, 2 trades at most.'],['Don’t trade today','Just watch the market or practise in MNQ Replay.']];
 function todayCard(a){
   const L=tradingLight(a),c=ciOf(todayKey()),cls=['g','y','r'][L.lvl]||'n';
-  const head=L.lvl<0?['Ali smem danes tradati?','Odgovor dobiš po jutranjem check-inu.']:LIGHT_TXT[L.lvl];
-  const sum=c?`<div class="ci-mini">${CI_Q.map(([k,,w,short])=>`<span><small>${short}</small><b>${esc(w[Math.min(5,Math.max(1,num(c[k])||3))-1])}</b></span>`).join('')}<span><small>Jedel</small><b>${c.ate===false?'Ne':'Da'}</b></span></div>`:'';
+  const head=L.lvl<0?['Can I trade today?','You get the answer after the morning check-in.']:LIGHT_TXT[L.lvl];
+  const sum=c?`<div class="ci-mini">${CI_Q.map(([k,,w,short])=>`<span><small>${short}</small><b>${esc(w[Math.min(5,Math.max(1,num(c[k])||3))-1])}</b></span>`).join('')}<span><small>Ate</small><b>${c.ate===false?'No':'Yes'}</b></span></div>`:'';
   return `<section class="card today ${cls}"><div class="light" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
-  <div class="today-b"><span class="lbl">Danes${L.sc!=null?` · check-in ${L.sc}/100`:''}</span><h2>${head[0]}</h2><p class="muted">${head[1]}</p>
+  <div class="today-b"><span class="lbl">Today${L.sc!=null?` · check-in ${L.sc}/100`:''}</span><h2>${head[0]}</h2><p class="muted">${head[1]}</p>
   <ul class="today-r">${L.reasons.map(x=>`<li class="${['ok','warn','bad'][x.l]||''}">${esc(x.t)}</li>`).join('')}</ul>${sum}</div>
-  <div class="today-a"><button class="btn sm${c?'':' primary'}" data-act="checkin">${c?ICON.edit+'Uredi check-in':'Jutranji check-in'}</button></div></section>`;
+  <div class="today-a"><button class="btn sm${c?'':' primary'}" data-act="checkin">${c?ICON.edit+'Edit check-in':'Morning check-in'}</button></div></section>`;
 }
 function checkinCard(a){
   const rows=ciDays(a);
-  const head=`<header class="card-h"><h2>Forma in rezultati</h2><span class="muted">${rows.length} ${pluralDays(rows.length)} s check-inom in trejdi</span></header>`;
-  if(rows.length<3)return `<section class="card">${head}<div class="empty sm"><p>Vsak dan pred tradanjem izpolni check-in. Po nekaj dneh tukaj vidiš, kako spanec, energija in stres vplivajo na tvoj P&amp;L.</p><button class="btn sm" data-act="checkin">Jutranji check-in</button></div></section>`;
-  const bands=['good','mid','bad'].map(b=>{const g=bandStats(rows.filter(r=>ciBand(r.score)===b));return `<div class="ci-band ${b}"><span class="lbl">${CI_BAND[b]}</span><b class="${g.days?sgn(g.avg):''}">${g.days?money(g.avg,a,{sign:true,dec:0}):'—'}<small> / dan</small></b><small>${g.days} ${pluralDays(g.days)} · win rate ${pct(g.wr)} · skupaj ${g.days?money(g.pnl,a,{sign:true,dec:0}):'—'}</small></div>`;}).join('');
+  const head=`<header class="card-h"><h2>Condition and results</h2><span class="muted">${rows.length} ${pluralDays(rows.length)} with a check-in and trades</span></header>`;
+  if(rows.length<3)return `<section class="card">${head}<div class="empty sm"><p>Fill in the check-in every day before you trade. After a few days you’ll see here how sleep, energy and stress affect your P&amp;L.</p><button class="btn sm" data-act="checkin">Morning check-in</button></div></section>`;
+  const bands=['good','mid','bad'].map(b=>{const g=bandStats(rows.filter(r=>ciBand(r.score)===b));return `<div class="ci-band ${b}"><span class="lbl">${CI_BAND[b]}</span><b class="${g.days?sgn(g.avg):''}">${g.days?money(g.avg,a,{sign:true,dec:0}):'—'}<small> / day</small></b><small>${g.days} ${pluralDays(g.days)} · win rate ${pct(g.wr)} · total ${g.days?money(g.pnl,a,{sign:true,dec:0}):'—'}</small></div>`;}).join('');
   const facts=CI_Q.map(([k,,,short])=>{const lo=bandStats(rows.filter(r=>num(r.c[k])<=2)),hi=bandStats(rows.filter(r=>num(r.c[k])>=4));if(!lo.days||!hi.days)return '';const d=hi.avg-lo.avg;return `<div class="ci-f"><span>${short}</span><span class="mono num ${sgn(lo.avg)}">${money(lo.avg,a,{sign:true,dec:0})}</span><span class="mono num ${sgn(hi.avg)}">${money(hi.avg,a,{sign:true,dec:0})}</span><span class="mono num dim">${d>=0?'+':'−'}${money(Math.abs(d),a,{dec:0})}</span></div>`;}).join('');
-  return `<section class="card">${head}<div class="ci-bands">${bands}</div>${facts?`<div class="ci-fs"><div class="ci-f lbl"><span>Povprečno na dan</span><span class="num">Slabo (1–2)</span><span class="num">Dobro (4–5)</span><span class="num">Razlika</span></div>${facts}</div>`:'<p class="muted ci-note">Ko bo več dni z različnimi odgovori, se tu pokaže, kateri faktor najbolj vpliva na tvoj P&amp;L.</p>'}</section>`;
+  return `<section class="card">${head}<div class="ci-bands">${bands}</div>${facts?`<div class="ci-fs"><div class="ci-f lbl"><span>Average per day</span><span class="num">Low (1–2)</span><span class="num">High (4–5)</span><span class="num">Difference</span></div>${facts}</div>`:'<p class="muted ci-note">With more days of different answers, you’ll see here which factor affects your P&amp;L the most.</p>'}</section>`;
 }
 function openCheckin(){
   const k=todayKey(),old=ciOf(k)||{};
   const L=openLayer(`<form class="modal" id="ciForm" novalidate role="dialog" aria-modal="true" aria-labelledby="ci-t">
-  <div class="m-h"><div><h3 id="ci-t">Jutranji check-in</h3><p class="muted">${esc(cap(fLong.format(parseKey(k))))} · 30 sekund, preden odpreš graf</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
+  <div class="m-h"><div><h3 id="ci-t">Morning check-in</h3><p class="muted">${esc(cap(fLong.format(parseKey(k))))} · 30 seconds before you open the chart</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
   <div class="m-b form">
     ${CI_Q.map(([q,label,w])=>field(label,seg('ci-'+q,w.map((x,i)=>[String(i+1),x]),old[q]?String(old[q]):'','',label))).join('')}
-    ${field('Si jedel?',seg('ci-ate',[['1','Da'],['0','Ne']],old.ate===false?'0':'1','','Si jedel'))}
-    ${field('Kaj ti je danes v glavi? (neobvezno)',`<textarea id="ci-note" name="note" rows="2" placeholder="Novice, skrbi, plan za danes…">${esc(old.note||'')}</textarea>`,{for:'ci-note'})}
+    ${field('Have you eaten?',seg('ci-ate',[['1','Yes'],['0','No']],old.ate===false?'0':'1','','Have you eaten'))}
+    ${field('What’s on your mind today? (optional)',`<textarea id="ci-note" name="note" rows="2" placeholder="News, worries, today’s plan…">${esc(old.note||'')}</textarea>`,{for:'ci-note'})}
     <p class="form-err" id="ciErr" role="alert" hidden></p>
   </div>
-  <div class="m-f"><button type="button" class="btn ghost" data-act="close">Prekliči</button><button type="submit" class="btn primary" id="ciSave">Shrani check-in</button></div></form>`);
+  <div class="m-f"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn primary" id="ciSave">Save check-in</button></div></form>`);
   const form=L.querySelector('#ciForm');
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     const E=n=>form.elements[n],doc={date:k,note:E('note').value.trim(),ate:E('ci-ate').value!=='0',createdAt:old.createdAt||Date.now(),updatedAt:Date.now()},miss=[];
     for(const [q,label] of CI_Q){const x=num(E('ci-'+q).value);if(!x)miss.push(label.replace('?','').toLowerCase());doc[q]=x;}
-    if(miss.length){const er=$('#ciErr');er.textContent='Odgovori še na: '+miss.join(', ')+'.';er.hidden=false;return;}
+    if(miss.length){const er=$('#ciErr');er.textContent='Still to answer: '+miss.join(', ')+'.';er.hidden=false;return;}
     doc.score=ciScore(doc);
     try{
       await Store.put('checkins',k,doc);upsertLocal('checkins',k,doc);closeLayer(L);
-      const t=tradingLight(acc());toast(t.lvl===2?'Shranjeno. Danes je rdeče: ne tradaj.':t.lvl===1?'Shranjeno. Danes previdno.':'Shranjeno. Zeleno, lahko tradaš.');render();
+      const t=tradingLight(acc());toast(t.lvl===2?'Saved. Red today: don’t trade.':t.lvl===1?'Saved. Be careful today.':'Saved. Green, you can trade.');render();
     }catch(err){const er=$('#ciErr');er.textContent=errMsg(err);er.hidden=false;}
   });
 }
@@ -1225,8 +1229,8 @@ async function chartCorrs(mine,exclude){
 function warmSigs(){if(Store.mode!=='local'||!Store.idbOk)return;const ids=S.trades.flatMap(t=>(t.images||[]).map(x=>x.id)).filter(id=>id&&!sigMem.has(id));let k=0;const step=async()=>{if(k>=ids.length)return;await chartSig(ids[k++]);setTimeout(step,40);};step();}
 function simScore(x,t,cm){
   let s=0;const why=[],low=v=>String(v||'').trim().toLowerCase();
-  if(cm){const p=Math.round(cm.c*100),w=(cm.pre?'graf do vstopa ':'graf ')+p+'% podoben';if(cm.c>=.85){s+=3;why.push(w);}else if(cm.c>=.7){s+=1.5;why.push(w);}else if(cm.c<.3)s-=1;}
-  if(low(x.setup)&&low(x.setup)===low(t.setup)){s+=3;why.push('isti setup');}
+  if(cm){const p=Math.round(cm.c*100),w=(cm.pre?'chart up to entry ':'chart ')+p+'% similar';if(cm.c>=.85){s+=3;why.push(w);}else if(cm.c>=.7){s+=1.5;why.push(w);}else if(cm.c<.3)s-=1;}
+  if(low(x.setup)&&low(x.setup)===low(t.setup)){s+=3;why.push('same setup');}
   if((x.direction||'long')===(t.direction||'long'))s+=1;
   if(x.session&&x.session===t.session){s+=1;why.push(x.session);}
   if(x.grade&&x.grade===t.grade){s+=1;why.push(x.grade);}
@@ -1236,7 +1240,7 @@ function simScore(x,t,cm){
   const ma=mins(x.time),mb=mins(t.time);
   if(ma!=null&&mb!=null){const d=Math.abs(ma-mb);if(d<=30){s+=1.5;why.push('±'+d+' min');}else if(d<=90)s+=.75;}
   const ca=x.confluences||[],cb=t.confluences||[];
-  if(ca.length&&cb.length){const inter=ca.filter(c=>cb.includes(c)).length,uni=new Set(ca.concat(cb)).size;s+=3*inter/uni;if(inter)why.push(inter+' '+(inter===1?'skupen pogoj':inter===2?'skupna pogoja':'skupni pogoji'));}
+  if(ca.length&&cb.length){const inter=ca.filter(c=>cb.includes(c)).length,uni=new Set(ca.concat(cb)).size;s+=3*inter/uni;if(inter)why.push(inter+' shared '+(inter===1?'condition':'conditions'));}
   if(x.date&&t.date&&wdOf(x)===wdOf(t))s+=.4;
   return {s,why,cm:cm||null};
 }
@@ -1246,22 +1250,22 @@ function similarTrades(x,exclude,corrs){
   const top=all.slice(0,10),w=top.filter(o=>o.t.result==='win').length,l=top.filter(o=>o.t.result==='loss').length,r=top.reduce((z,o)=>z+num(o.t.r),0);
   return {list:all.slice(0,3),n:top.length,w,l,be:top.length-w-l,avgR:top.length?r/top.length:null,wr:(w+l)?w/(w+l):null};
 }
-function simSummary(sm){return `<span>${sm.n} ${plural(sm.n)}</span><span>${sm.w}W · ${sm.l}L${sm.be?' · '+sm.be+'BE':''}</span><span>win rate <b>${pct(sm.wr)}</b></span><span>povp. <b class="${sgn(sm.avgR)}">${fmtR(sm.avgR)}</b></span>`;}
+function simSummary(sm){return `<span>${sm.n} ${plural(sm.n)}</span><span>${sm.w}W · ${sm.l}L${sm.be?' · '+sm.be+'BE':''}</span><span>win rate <b>${pct(sm.wr)}</b></span><span>avg. <b class="${sgn(sm.avgR)}">${fmtR(sm.avgR)}</b></span>`;}
 function simInner(sm,a,curImg,status,hint){
-  const head=`<span class="lbl">Podobni trejdi${status?` <small class="sim-st">${status}</small>`:''}</span>`;
-  if(!sm.n)return head+`<p class="muted">Še ni podobnih trejdov. Primerjam setup, sejo, uro, pogoje in obliko grafa na slikah.</p>`;
+  const head=`<span class="lbl">Similar trades${status?` <small class="sim-st">${status}</small>`:''}</span>`;
+  if(!sm.n)return head+`<p class="muted">No similar trades yet. I compare setup, session, time, conditions and the chart shape in your screenshots.</p>`;
   const charts=sm.list.filter(o=>o.cm&&o.cm.img&&o.cm.c>=.7);
-  const strip=curImg&&charts.length?`<div class="sim-charts"><figure class="sim-chart cur"><img data-img="${esc(curImg)}" alt="Graf tega trejda"><figcaption>Ta trejd</figcaption></figure>${charts.map(o=>`<button class="sim-chart" data-act="open-sim" data-id="${esc(o.t.id)}"><img data-img="${esc(o.cm.img)}" alt=""><span>${esc(o.t.symbol||'—')} · ${esc(fmtDate(o.t.date))} · <b class="${sgn(num(o.t.r))}">${fmtR(o.t.r)}</b> · ${o.cm.pre?'do vstopa ':'graf '}${Math.round(o.cm.c*100)}%</span></button>`).join('')}</div>`:'';
-  return head+`<div class="sim-sum">${simSummary(sm)}</div>${strip}${hint?`<p class="sim-hint">${hint}</p>`:''}<div class="mini-list">${sm.list.map(o=>{const ta=S.accounts.find(x=>x.id===o.t.accountId)||a;return `<div class="sim-row">${miniRow(o.t,ta).replace('data-act="open-trade"','data-act="open-sim"')}<small class="sim-why">${esc(o.why.join(' · ')||'podobni pogoji')}</small></div>`;}).join('')}</div>`;
+  const strip=curImg&&charts.length?`<div class="sim-charts"><figure class="sim-chart cur"><img data-img="${esc(curImg)}" alt="Chart of this trade"><figcaption>This trade</figcaption></figure>${charts.map(o=>`<button class="sim-chart" data-act="open-sim" data-id="${esc(o.t.id)}"><img data-img="${esc(o.cm.img)}" alt=""><span>${esc(o.t.symbol||'—')} · ${esc(fmtDate(o.t.date))} · <b class="${sgn(num(o.t.r))}">${fmtR(o.t.r)}</b> · ${o.cm.pre?'to entry ':'chart '}${Math.round(o.cm.c*100)}%</span></button>`).join('')}</div>`:'';
+  return head+`<div class="sim-sum">${simSummary(sm)}</div>${strip}${hint?`<p class="sim-hint">${hint}</p>`:''}<div class="mini-list">${sm.list.map(o=>{const ta=S.accounts.find(x=>x.id===o.t.accountId)||a;return `<div class="sim-row">${miniRow(o.t,ta).replace('data-act="open-trade"','data-act="open-sim"')}<small class="sim-why">${esc(o.why.join(' · ')||'similar conditions')}</small></div>`;}).join('')}</div>`;
 }
-function simSection(t,id,a){return `<section class="td-note" id="dSim">${simInner(similarTrades(t,id),a,null,(t.images||[]).length?'· primerjam grafe na slikah…':'')}</section>`;}
+function simSection(t,id,a){return `<section class="td-note" id="dSim">${simInner(similarTrades(t,id),a,null,(t.images||[]).length?'· comparing screenshot charts…':'')}</section>`;}
 async function refreshSim(st,L){
   const el=L.querySelector('#dSim');if(!el||!(st.t.images||[]).length)return;
   const mine=[];let curImg=null;
   for(const im of st.t.images){const sg=await imgSigs(im);if(sg){mine.push(sg);if(!curImg)curImg=im.id;}}
   const corrs=await chartCorrs(mine,st.id);if(!el.isConnected)return;
-  const hint=mine.length&&!mine.some(m=>m.pre)?'Nasvet: pod sliko klikni Označi vstop, da primerjam samo graf do vstopa, torej to, kar si videl, ko si se odločal.':'';
-  el.innerHTML=simInner(similarTrades(st.t,st.id,corrs),st.a,curImg,mine.length?'':'· na slikah ni prepoznanega grafa',hint);hydrate(el);
+  const hint=mine.length&&!mine.some(m=>m.pre)?'Tip: click Mark entry under an image so only the chart up to the entry is compared, which is what you saw when you decided.':'';
+  el.innerHTML=simInner(similarTrades(st.t,st.id,corrs),st.a,curImg,mine.length?'':'· no chart recognised in the images',hint);hydrate(el);
 }
 function updateSim(form){
   const el=$('#fSim');if(!el||!F)return;const E=n=>form.elements[n],f=F;
@@ -1273,13 +1277,13 @@ function updateSim(form){
   }
   const sm=similarTrades(x,f.id,f.simCorrs),busy=f.items.length&&!f.simCorrs;
   el.hidden=!sm.n;if(!sm.n){el.innerHTML='';return;}
-  el.innerHTML=`<span class="lbl">Podobni trejdi iz preteklosti${busy?' <small class="sim-st">· primerjam grafe…</small>':''}</span><div class="sim-sum">${simSummary(sm)}</div><div class="sim-mini">${sm.list.map(o=>`<span>${esc(o.t.symbol||'—')} · ${esc(fmtDate(o.t.date))} · <b class="${sgn(num(o.t.r))}">${fmtR(o.t.r)}</b>${o.cm&&o.cm.c>=.7?` · ${o.cm.pre?'do vstopa':'graf'} ${Math.round(o.cm.c*100)}%`:''}</span>`).join('')}</div>`;
+  el.innerHTML=`<span class="lbl">Similar past trades${busy?' <small class="sim-st">· comparing charts…</small>':''}</span><div class="sim-sum">${simSummary(sm)}</div><div class="sim-mini">${sm.list.map(o=>`<span>${esc(o.t.symbol||'—')} · ${esc(fmtDate(o.t.date))} · <b class="${sgn(num(o.t.r))}">${fmtR(o.t.r)}</b>${o.cm&&o.cm.c>=.7?` · ${o.cm.pre?'to entry':'chart'} ${Math.round(o.cm.c*100)}%`:''}</span>`).join('')}</div>`;
 }
 
 function heatCard(a,T){
   const rows=T.filter(t=>t.result!=='missed'&&/^\d{1,2}:\d{2}/.test(t.time||'')&&t.date);
-  const head=`<header class="card-h"><h2>Kdaj zaslužiš</h2><span class="muted">P&amp;L po uri in dnevu · ${rows.length} ${plural(rows.length)} z vpisano uro</span></header>`;
-  if(rows.length<5)return `<section class="card">${head}<div class="empty sm"><p>Ko boš imel vsaj 5 trejdov z vpisano uro, tukaj vidiš, ob katerih urah in dnevih zaslužiš in kdaj izgubljaš.</p></div></section>`;
+  const head=`<header class="card-h"><h2>When you make money</h2><span class="muted">P&amp;L by hour and day · ${rows.length} ${plural(rows.length)} with a time</span></header>`;
+  if(rows.length<5)return `<section class="card">${head}<div class="empty sm"><p>Once you have at least 5 trades with a time, you’ll see here at which hours and days you make money and when you lose.</p></div></section>`;
   const hr=t=>parseInt(t.time,10),hours=[...new Set(rows.map(hr))].sort((x,y)=>x-y);
   const days=WEEKDAYS.filter((d,i)=>i<5||rows.some(t=>wdOf(t)===d));
   const add=(m,k,t)=>{let g=m.get(k);if(!g){g={n:0,pnl:0,w:0,l:0};m.set(k,g);}g.n++;g.pnl+=num(t.pnl);if(t.result==='win')g.w++;else if(t.result==='loss')g.l++;};
@@ -1287,36 +1291,36 @@ function heatCard(a,T){
   const mx=Math.max(1,...[...cell.values()].map(g=>Math.abs(g.pnl)));
   const bg=g=>{const al=(.14+.62*Math.abs(g.pnl)/mx).toFixed(2);return g.pnl>0?`rgba(47,203,140,${al})`:g.pnl<0?`rgba(242,87,107,${al})`:'var(--raise-2)';};
   const hh=h=>String(h).padStart(2,'0')+':00',tip=(lbl,g)=>`${lbl} · ${g.n} ${plural(g.n)} · ${g.w}W ${g.l}L · ${money(g.pnl,a,{sign:true,dec:0})}`;
-  let h=`<span class="h-h"></span>${hours.map(x=>`<span class="h-h">${hh(x)}</span>`).join('')}<span class="h-h">Skupaj</span>`;
+  let h=`<span class="h-h"></span>${hours.map(x=>`<span class="h-h">${hh(x)}</span>`).join('')}<span class="h-h">Total</span>`;
   for(const d of days){
     h+=`<span class="h-d">${d}</span>`+hours.map(x=>{const g=cell.get(d+'|'+x);return g?`<span class="h-c" style="background:${bg(g)}" title="${esc(tip(d+' '+hh(x),g))}"><b>${moneyK(g.pnl,a)}</b><small>${g.n}×</small></span>`:'<span class="h-e"></span>';}).join('');
     const t=byD.get(d);h+=t?`<span class="h-t"><b class="${sgn(t.pnl)}">${moneyK(t.pnl,a)}</b><small>${t.n}×</small></span>`:'<span class="h-e"></span>';
   }
-  h+=`<span class="h-d">Skupaj</span>`+hours.map(x=>{const g=byH.get(x);return `<span class="h-t"><b class="${sgn(g.pnl)}">${moneyK(g.pnl,a)}</b><small>${g.n}×</small></span>`;}).join('')+'<span class="h-e"></span>';
+  h+=`<span class="h-d">Total</span>`+hours.map(x=>{const g=byH.get(x);return `<span class="h-t"><b class="${sgn(g.pnl)}">${moneyK(g.pnl,a)}</b><small>${g.n}×</small></span>`;}).join('')+'<span class="h-e"></span>';
   const cells=[...cell.entries()].map(([k,g])=>({k,g})),min=cells.some(c=>c.g.n>=2)?2:1,pool=cells.filter(c=>c.g.n>=min).sort((x,y)=>y.g.pnl-x.g.pnl);
   const slot=c=>{const [d,x]=c.k.split('|');return `${d} ${hh(+x)}–${hh(+x+1)}`;},line=(lbl,c)=>`<span>${lbl}: <b>${slot(c)}</b> · <b class="${sgn(c.g.pnl)}">${money(c.g.pnl,a,{sign:true,dec:0})}</b> · ${c.g.n} ${plural(c.g.n)}, win rate ${pct((c.g.w+c.g.l)?c.g.w/(c.g.w+c.g.l):null)}</span>`;
   const hs=[...byH.entries()].sort((x,y)=>y[1].pnl-x[1].pnl),worstH=hs[hs.length-1];
-  const sum=`<div class="heat-sum">${pool[0]&&pool[0].g.pnl>0?line('Najboljši čas',pool[0]):''}${pool.length&&pool[pool.length-1].g.pnl<0?line('Najslabši čas',pool[pool.length-1]):''}${worstH&&worstH[1].pnl<0?`<span>Ura, ki te največ stane: <b>${hh(worstH[0])}</b> · <b class="neg">${money(worstH[1].pnl,a,{sign:true,dec:0})}</b> · ${worstH[1].n} ${plural(worstH[1].n)}</span>`:''}</div>`;
+  const sum=`<div class="heat-sum">${pool[0]&&pool[0].g.pnl>0?line('Best time',pool[0]):''}${pool.length&&pool[pool.length-1].g.pnl<0?line('Worst time',pool[pool.length-1]):''}${worstH&&worstH[1].pnl<0?`<span>Most expensive hour: <b>${hh(worstH[0])}</b> · <b class="neg">${money(worstH[1].pnl,a,{sign:true,dec:0})}</b> · ${worstH[1].n} ${plural(worstH[1].n)}</span>`:''}</div>`;
   return `<section class="card">${head}<div class="heat-wrap"><div class="heat" style="grid-template-columns:44px repeat(${hours.length},minmax(58px,1fr)) 66px">${h}</div></div>${sum}</section>`;
 }
-const BD={grade:'oceni setupa',setup:'setupu',conf:'pogojih',ttype:'tipu trejda',session:'seji',weekday:'dnevu v tednu',direction:'smeri'};
-const BD_LBL={grade:'Ocena',setup:'Setup',conf:'Pogoji',ttype:'Tip',session:'Seja',weekday:'Dan',direction:'Smer'};
+const BD={grade:'setup grade',setup:'setup',conf:'condition',ttype:'trade type',session:'session',weekday:'weekday',direction:'direction'};
+const BD_LBL={grade:'Grade',setup:'Setup',conf:'Conditions',ttype:'Type',session:'Session',weekday:'Day',direction:'Direction'};
 const wdOf=t=>WEEKDAYS[(parseKey(t.date).getDay()+6)%7];
 function breakdown(a,T){
   const by=BD[S.breakdown]?S.breakdown:'grade',empty=k=>({k,n:0,w:0,l:0,be:0,r:0,pnl:0});let rows;
   if(by==='grade'){const m=groupStats(T,'grade');rows=GRADES.map(g=>m.get(g)||empty(g));}
-  else if(by==='session'){const m=groupStats(T,'session','Brez seje');rows=SESSIONS.map(x=>m.get(x)||empty(x)).concat(Array.from(m.values()).filter(g=>!SESSIONS.includes(g.k)));}
+  else if(by==='session'){const m=groupStats(T,'session','No session');rows=SESSIONS.map(x=>m.get(x)||empty(x)).concat(Array.from(m.values()).filter(g=>!SESSIONS.includes(g.k)));}
   else if(by==='weekday'){const m=groupStats(T,wdOf);rows=WEEKDAYS.map(d=>m.get(d)||empty(d)).filter((g,i)=>i<5||g.n);}
   else if(by==='direction'){const m=groupStats(T,t=>t.direction==='short'?'short':'long');rows=['long','short'].map(d=>m.get(d)||empty(d));}
   else if(by==='conf'){const m=new Map();for(const t of T.filter(t=>t.result!=='missed'))for(const c of (t.confluences||[])){let g=m.get(c);if(!g){g=empty(c);m.set(c,g);}g.n++;g[t.result==='win'?'w':t.result==='loss'?'l':'be']++;g.r+=num(t.r);g.pnl+=num(t.pnl);}rows=Array.from(m.values()).sort((x,y)=>y.n-x.n).slice(0,12);}
   else if(by==='ttype'){const m=groupStats(T,t=>t.ttype||'','none');rows=['reversal','continuation'].map(v=>m.get(v)||empty(v)).concat(m.get('none')?[m.get('none')]:[]);}
   else rows=Array.from(groupStats(T,'setup').values()).sort((x,y)=>y.n-x.n).slice(0,8);
-  const label=g=>by==='grade'?gradeBadge(g.k):by==='direction'?dirTag(g.k):by==='ttype'?`<span class="bd-name">${ttypeLabel(g.k)||'Brez tipa'}</span>`:`<span class="bd-name" title="${esc(g.k)}">${esc(g.k)}</span>`;
+  const label=g=>by==='grade'?gradeBadge(g.k):by==='direction'?dirTag(g.k):by==='ttype'?`<span class="bd-name">${ttypeLabel(g.k)||'No type'}</span>`:`<span class="bd-name" title="${esc(g.k)}">${esc(g.k)}</span>`;
   const body=rows.length?rows.map(g=>{const wr=(g.w+g.l)?g.w/(g.w+g.l):null;return `<div class="bd-row"><span>${label(g)}</span><span class="mono num">${g.n}</span><span class="bd-wr"><span class="bar"><i style="width:${wr==null?0:(wr*100).toFixed(1)}%"></i></span><b>${pct(wr)}</b></span><span class="mono num ${g.n?sgn(g.r):''}">${g.n?fmtR(g.r/g.n):'—'}</span><span class="mono num ${g.n?sgn(g.pnl):''}">${g.n?moneyK(g.pnl,a):'—'}</span></div>`;}).join('')
-    :`<div class="empty sm"><p>${by==='conf'?'Ko pri trejdih označiš, kaj so vsebovali, tu vidiš win rate za vsak pogoj.':'Ko vpišeš trejde s setupi, se tu pokaže win rate za vsak setup.'}</p></div>`;
+    :`<div class="empty sm"><p>${by==='conf'?'Mark what your trades contained and you’ll see the win rate for each condition here.':'Add trades with setups and you’ll see the win rate for each setup here.'}</p></div>`;
   const segs=Object.keys(BD).map(k=>`<button data-act="bd" data-v="${k}" class="${by===k?'on':''}">${BD_LBL[k]}</button>`).join('');
-  return `<section class="card"><header class="card-h"><h2>Win rate po ${BD[by]}</h2><div class="seg sm" role="group" aria-label="Razvrsti po">${segs}</div></header>
-  <div class="bd"><div class="bd-row bd-head lbl"><span>${BD_LBL[by]}</span><span class="num">Trejdi</span><span>Win rate</span><span class="num">Povp. R</span><span class="num">P&amp;L</span></div>${body}</div></section>`;
+  return `<section class="card"><header class="card-h"><h2>Win rate by ${BD[by]}</h2><div class="seg sm" role="group" aria-label="Group by">${segs}</div></header>
+  <div class="bd"><div class="bd-row bd-head lbl"><span>${BD_LBL[by]}</span><span class="num">Trades</span><span>Win rate</span><span class="num">Avg. R</span><span class="num">P&amp;L</span></div>${body}</div></section>`;
 }
 function mistakesCard(a,T){
   const withM=T.filter(t=>(t.mistakes||[]).length),clean=T.filter(t=>!(t.mistakes||[]).length);
@@ -1324,14 +1328,14 @@ function mistakesCard(a,T){
   for(const t of withM)for(const k of t.mistakes){let g=m.get(k);if(!g){g={k,n:0,pnl:0};m.set(k,g);}g.n++;g.pnl+=num(t.pnl);}
   const rows=Array.from(m.values()).sort((x,y)=>x.pnl-y.pnl||y.n-x.n);
   const maxLoss=Math.max(1,...rows.map(g=>Math.max(0,-g.pnl)));
-  return `<section class="card"><header class="card-h"><h2>Napake in disciplina</h2><span class="muted">${withM.length} ${plural(withM.length)} z napako</span></header>
-  <div class="disc"><div class="disc-col"><span class="lbl">Brez napak</span><b class="${sgn(sc.net)}">${money(sc.net,a,{sign:true,dec:0})}</b><small>${clean.length} ${plural(clean.length)} · win rate ${pct(sc.winRate)}</small></div><div class="disc-col"><span class="lbl">Z napakami</span><b class="${sgn(sm.net)}">${money(sm.net,a,{sign:true,dec:0})}</b><small>${withM.length} ${plural(withM.length)} · win rate ${pct(sm.winRate)}</small></div></div>
-  ${rows.length?`<div class="mist-list">${rows.map(g=>`<div class="mist-row"><span class="mist-k">${esc(g.k)}</span><span class="mono num dim">${g.n}×</span><span class="bar loss"><i style="width:${(Math.max(0,-g.pnl)/maxLoss*100).toFixed(1)}%"></i></span><span class="mono num ${sgn(g.pnl)}">${moneyK(g.pnl,a)}</span></div>`).join('')}</div>`:'<div class="empty sm"><p>Ko pri trejdu označiš napako (FOMO, revenge, brez potrditve …), tu vidiš, koliko te stane.</p></div>'}
+  return `<section class="card"><header class="card-h"><h2>Mistakes and discipline</h2><span class="muted">${withM.length} ${plural(withM.length)} with a mistake</span></header>
+  <div class="disc"><div class="disc-col"><span class="lbl">Without mistakes</span><b class="${sgn(sc.net)}">${money(sc.net,a,{sign:true,dec:0})}</b><small>${clean.length} ${plural(clean.length)} · win rate ${pct(sc.winRate)}</small></div><div class="disc-col"><span class="lbl">With mistakes</span><b class="${sgn(sm.net)}">${money(sm.net,a,{sign:true,dec:0})}</b><small>${withM.length} ${plural(withM.length)} · win rate ${pct(sm.winRate)}</small></div></div>
+  ${rows.length?`<div class="mist-list">${rows.map(g=>`<div class="mist-row"><span class="mist-k">${esc(g.k)}</span><span class="mono num dim">${g.n}×</span><span class="bar loss"><i style="width:${(Math.max(0,-g.pnl)/maxLoss*100).toFixed(1)}%"></i></span><span class="mono num ${sgn(g.pnl)}">${moneyK(g.pnl,a)}</span></div>`).join('')}</div>`:'<div class="empty sm"><p>Mark a mistake on a trade (FOMO, revenge, no confirmation …) and you’ll see here what it costs you.</p></div>'}
   </section>`;
 }
 function dayNotesCard(a,st){
   const list=S.days.filter(d=>d.accountId===a.id&&d.note).sort((x,y)=>String(y.date).localeCompare(String(x.date))).slice(0,4);
-  return `<section class="card"><header class="card-h"><h2>Dnevni zapiski</h2>${list.length?'<button class="link" data-act="go" data-v="calendar">Koledar →</button>':''}</header>${list.length?`<div class="dnotes">${list.map(d=>{const dd=st.days.get(d.date);return `<button class="dnote-row" data-act="day" data-date="${esc(d.date)}"><span class="dnote-d"><b>${esc(fmtDate(d.date))}</b><small class="${dd?sgn(dd.pnl):'dim'}">${dd?money(dd.pnl,a,{sign:true,dec:0}):'brez trejdov'}</small></span><span class="dnote-t">${esc(d.note)}</span></button>`;}).join('')}</div>`:'<div class="empty sm"><p>V koledarju klikni na dan in zapiši, kako je bil trg in kako si se počutil.</p><button class="btn sm" data-act="go" data-v="calendar">Odpri koledar</button></div>'}</section>`;
+  return `<section class="card"><header class="card-h"><h2>Daily notes</h2>${list.length?'<button class="link" data-act="go" data-v="calendar">Calendar →</button>':''}</header>${list.length?`<div class="dnotes">${list.map(d=>{const dd=st.days.get(d.date);return `<button class="dnote-row" data-act="day" data-date="${esc(d.date)}"><span class="dnote-d"><b>${esc(fmtDate(d.date))}</b><small class="${dd?sgn(dd.pnl):'dim'}">${dd?money(dd.pnl,a,{sign:true,dec:0}):'no trades'}</small></span><span class="dnote-t">${esc(d.note)}</span></button>`;}).join('')}</div>`:'<div class="empty sm"><p>Click a day in the calendar and write down how the market was and how you felt.</p><button class="btn sm" data-act="go" data-v="calendar">Open calendar</button></div>'}</section>`;
 }
 function miniRow(t,a){
   const im=(t.images||[])[0];
@@ -1339,7 +1343,7 @@ function miniRow(t,a){
 }
 function recent(a,T){
   const list=T.slice().sort((x,y)=>cmpTrade(y,x)).slice(0,6);
-  return `<section class="card"><header class="card-h"><h2>Zadnji trejdi</h2>${list.length?'<button class="link" data-act="go" data-v="trades">Vsi trejdi →</button>':''}</header>${list.length?`<div class="mini-list">${list.map(t=>miniRow(t,a)).join('')}</div>`:`<div class="empty sm"><p>Na tem računu še ni trejdov.</p><button class="btn primary sm" data-act="new-trade">${ICON.plus}Dodaj prvi trejd</button></div>`}</section>`;
+  return `<section class="card"><header class="card-h"><h2>Recent trades</h2>${list.length?'<button class="link" data-act="go" data-v="trades">All trades →</button>':''}</header>${list.length?`<div class="mini-list">${list.map(t=>miniRow(t,a)).join('')}</div>`:`<div class="empty sm"><p>No trades on this account yet.</p><button class="btn primary sm" data-act="new-trade">${ICON.plus}Add your first trade</button></div>`}</section>`;
 }
 let ro=null;
 function mountChart(){
@@ -1352,7 +1356,7 @@ function mountChart(){
 function drawEquity(el,st,a){
   const W=el.clientWidth||600,H=el.clientHeight||252;el._w=W;
   const pts=st.curve;
-  if(pts.length<2){el.innerHTML='<div class="chart-empty">Krivulja se izriše, ko vpišeš prvi trejd.</div>';return;}
+  if(pts.length<2){el.innerHTML='<div class="chart-empty">The curve appears once you add your first trade.</div>';return;}
   const r=rules(a,st);
   let lo=Math.min(...pts.map(p=>p.y)),hi=Math.max(...pts.map(p=>p.y));
   if(hi-lo<1){hi+=1;lo-=1;}
@@ -1364,9 +1368,9 @@ function drawEquity(el,st,a){
   const area=line+'L'+X(pts.length-1).toFixed(1)+' '+(mt+ih)+'L'+X(0).toFixed(1)+' '+(mt+ih)+'Z';
   const grid=nt.ticks.map((v,i)=>`<line class="g" x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="yl" x="${ml-10}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end">${labels[i]}</text>`).join('');
   const hl=(cls,v,txt,tcls)=>v>=nt.min&&v<=nt.max?`<line class="${cls}" x1="${ml}" x2="${W-mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text class="tl ${tcls}" x="${ml+6}" y="${(Y(v)-5).toFixed(1)}">${txt}</text>`:'';
-  const refs=hl('base',st.size,'Začetek','b')+(r.target?hl('tgt',st.size+r.target.amt,'Cilj','t'):'')+(r.dd?hl('flr',r.dd.floor,'DD meja','f'):'');
+  const refs=hl('base',st.size,'Start','b')+(r.target?hl('tgt',st.size+r.target.amt,'Target','t'):'')+(r.dd?hl('flr',r.dd.floor,'DD floor','f'):'');
   const last=pts[pts.length-1];
-  el.innerHTML=`<svg class="eq-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Equity krivulja od ${esc(money(st.size,a,{dec:0}))} do ${esc(money(last.y,a))}"><defs><linearGradient id="eqg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>${grid}${refs}<path class="area" d="${area}"/><path class="ln" d="${line}"/><circle class="end ${st.net>=0?'up':'down'}" cx="${X(pts.length-1).toFixed(1)}" cy="${Y(last.y).toFixed(1)}" r="4.5"/><text class="xl" x="${ml}" y="${H-8}">${esc(fmtDate(pts[1].t.date,true))}</text><text class="xl" x="${W-mr}" y="${H-8}" text-anchor="end">${esc(fmtDate(last.t.date,true))}</text><g class="hov" hidden><line class="hl" y1="${mt}" y2="${mt+ih}"/><circle class="hd" r="4"/></g><rect class="hit" x="${ml}" y="${mt}" width="${Math.max(0,iw)}" height="${Math.max(0,ih)}"/></svg><div class="tip" hidden></div>`;
+  el.innerHTML=`<svg class="eq-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Equity curve from ${esc(money(st.size,a,{dec:0}))} to ${esc(money(last.y,a))}"><defs><linearGradient id="eqg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="s0"/><stop offset="1" class="s1"/></linearGradient></defs>${grid}${refs}<path class="area" d="${area}"/><path class="ln" d="${line}"/><circle class="end ${st.net>=0?'up':'down'}" cx="${X(pts.length-1).toFixed(1)}" cy="${Y(last.y).toFixed(1)}" r="4.5"/><text class="xl" x="${ml}" y="${H-8}">${esc(fmtDate(pts[1].t.date,true))}</text><text class="xl" x="${W-mr}" y="${H-8}" text-anchor="end">${esc(fmtDate(last.t.date,true))}</text><g class="hov" hidden><line class="hl" y1="${mt}" y2="${mt+ih}"/><circle class="hd" r="4"/></g><rect class="hit" x="${ml}" y="${mt}" width="${Math.max(0,iw)}" height="${Math.max(0,ih)}"/></svg><div class="tip" hidden></div>`;
   const svg=el.querySelector('svg'),hov=svg.querySelector('.hov'),tip=el.querySelector('.tip'),hit=svg.querySelector('.hit'),gl=hov.querySelector('.hl'),gd=hov.querySelector('.hd');
   let hoverIdx=-1;
   const idxAt=e=>{const b=svg.getBoundingClientRect();return Math.max(0,Math.min(pts.length-1,Math.round((e.clientX-b.left-ml)/iw*(pts.length-1))));};
@@ -1374,7 +1378,7 @@ function drawEquity(el,st,a){
     const i=idxAt(e);if(i===hoverIdx)return;hoverIdx=i;const p=pts[i],px=X(i),py=Y(p.y);
     hov.hidden=false;gl.setAttribute('x1',px);gl.setAttribute('x2',px);gd.setAttribute('cx',px);gd.setAttribute('cy',py);
     tip.hidden=false;
-    tip.innerHTML=p.t?`<span class="tt"><b>${esc(p.t.symbol)}</b>${gradeBadge(p.t.grade)}</span><span>${esc(fmtDate(p.t.date,true))}${p.t.setup?' · '+esc(p.t.setup):''}</span><b class="${sgn(num(p.t.pnl))}">${money(p.t.pnl,a,{sign:true})} · ${fmtR(p.t.r)}</b><span>Stanje ${money(p.y,a)}</span>`:`<b>Začetno stanje</b><span>${money(p.y,a)}</span>`;
+    tip.innerHTML=p.t?`<span class="tt"><b>${esc(p.t.symbol)}</b>${gradeBadge(p.t.grade)}</span><span>${esc(fmtDate(p.t.date,true))}${p.t.setup?' · '+esc(p.t.setup):''}</span><b class="${sgn(num(p.t.pnl))}">${money(p.t.pnl,a,{sign:true})} · ${fmtR(p.t.r)}</b><span>Balance ${money(p.y,a)}</span>`:`<b>Starting balance</b><span>${money(p.y,a)}</span>`;
     const tw=tip.offsetWidth,th=tip.offsetHeight;let left=px+14;if(left+tw>W)left=px-14-tw;
     tip.style.left=Math.max(0,left)+'px';tip.style.top=Math.max(0,Math.min(H-th,py-th/2))+'px';
   });
@@ -1402,14 +1406,14 @@ function tCard(t,a){
   const note=t.reason||t.notes||(im&&im.caption)||'';
   const meta=[fmtDate(t.date,true)+(t.time?' '+t.time:''),t.session,t.setup].filter(Boolean).join(' · ');
   return `<button class="tcard" data-act="open-trade" data-id="${esc(t.id)}">
-  <span class="tc-img">${im?`<img data-img="${esc(im.id)}" alt="${esc(im.caption||t.symbol||'')}" loading="lazy">`:`<span class="tc-noimg">${ICON.img}<span>Brez slike · klikni za dodajanje</span></span>`}${imgs.length>1?`<span class="tc-count">${ICON.img}${imgs.length}</span>`:''}</span>
+  <span class="tc-img">${im?`<img data-img="${esc(im.id)}" alt="${esc(im.caption||t.symbol||'')}" loading="lazy">`:`<span class="tc-noimg">${ICON.img}<span>No image · click to add</span></span>`}${imgs.length>1?`<span class="tc-count">${ICON.img}${imgs.length}</span>`:''}</span>
   <span class="tc-body">
     <span class="tc-top"><span class="tc-sym"><b>${esc(t.symbol||'—')}</b>${dirTag(t.direction)}${gradeBadge(t.grade)}</span><span class="tc-pnl mono ${sgn(num(t.pnl))}">${money(t.pnl,a,{sign:true,dec:0})}</span></span>
     <span class="tc-meta">${esc(meta)}</span>
     <span class="tc-stats">${resPill(t.result)}<span class="mono ${sgn(num(t.r))}">${fmtR(t.r)}</span><span class="dim">R:R ${fmtRR(t.rr)}</span>${(t.mistakes||[]).slice(0,2).map(m=>`<span class="mchip">${esc(m)}</span>`).join('')}${(t.mistakes||[]).length>2?`<span class="mchip">+${t.mistakes.length-2}</span>`:''}</span>
     ${(t.ttype||(t.confluences||[]).length)?`<span class="tc-conf">${t.ttype?`<span class="ttag">${ttypeLabel(t.ttype)}</span>`:''}${(t.confluences||[]).slice(0,4).map(c=>`<span class="cchip">${esc(c)}</span>`).join('')}${(t.confluences||[]).length>4?`<span class="cchip">+${t.confluences.length-4}</span>`:''}</span>`:''}
-    ${note?`<span class="tc-note">${nl2br(note)}</span>`:'<span class="tc-note dim">Še nič zapisano. Odpri trejd in napiši, zakaj si ga vzel.</span>'}
-    ${t.lesson&&t.reason?`<span class="tc-lesson"><span class="lbl">Lekcija</span>${esc(t.lesson)}</span>`:''}
+    ${note?`<span class="tc-note">${nl2br(note)}</span>`:'<span class="tc-note dim">Nothing written yet. Open the trade and say why you took it.</span>'}
+    ${t.lesson&&t.reason?`<span class="tc-lesson"><span class="lbl">Lesson</span>${esc(t.lesson)}</span>`:''}
   </span></button>`;
 }
 function vTrades(){
@@ -1417,12 +1421,12 @@ function vTrades(){
   const all=accTrades(),f=S.filt,q=f.q.trim().toLowerCase();
   const list=all.filter(t=>(f.grade==='all'||t.grade===f.grade)&&(f.result==='all'||t.result===f.result)&&(!q||[t.symbol,t.setup,t.reason,t.lesson,t.notes,t.session,(t.mistakes||[]).join(' '),(t.confluences||[]).join(' '),ttypeLabel(t.ttype)].join(' ').toLowerCase().includes(q))).sort((x,y)=>cmpTrade(y,x));
   const st=stats(a,list);
-  const segG=['all'].concat(GRADES).map(g=>`<button data-act="fg" data-v="${g}" class="${f.grade===g?'on':''}">${g==='all'?'Vse ocene':g}</button>`).join('');
-  const segR=[['all','Vsi'],['win','Win'],['loss','Loss'],['be','BE'],['missed','Edged']].map(([v,l])=>`<button data-act="fr" data-v="${v}" class="${f.result===v?'on':''}">${l}</button>`).join('');
-  const head='<div class="tl-row tl-head lbl" aria-hidden="true"><span>Datum</span><span>Simbol</span><span>Setup</span><span>Ocena</span><span>R:R</span><span>Rezultat</span><span class="num">R</span><span class="num">P&amp;L</span><span class="num">Slike</span></div>';
-  return `<div class="toolbar"><label class="search">${ICON.search}<input id="q" type="search" placeholder="Išči simbol, setup ali opombe" value="${esc(f.q)}" autocomplete="off" aria-label="Išči trejde"></label><div class="seg" role="group" aria-label="Filter po oceni">${segG}</div><div class="seg" role="group" aria-label="Filter po rezultatu">${segR}</div><div class="seg view-seg" role="group" aria-label="Pogled"><button data-act="tv" data-v="cards" class="${S.tview==='cards'?'on':''}">Kartice</button><button data-act="tv" data-v="table" class="${S.tview==='table'?'on':''}">Tabela</button></div></div>
-  <div class="fsum"><span><b>${list.length}</b> ${plural(list.length)}</span><span>Win rate <b>${pct(st.winRate)}</b></span><span>P&amp;L <b class="${sgn(st.net)}">${money(st.net,a,{sign:true})}</b></span><span>Povp. <b class="${st.avgR==null?'':sgn(st.avgR)}">${st.avgR==null?'—':fmtR(st.avgR)}</b></span><span>Povp. R:R <b>${fmtRR(st.avgRR)}</b></span></div>
-  ${list.length?(S.tview==='cards'?`<div class="tcards">${list.map(t=>tCard(t,a)).join('')}</div>`:`<div class="card tlist">${head}${list.map(t=>tRow(t,a)).join('')}</div>`):(all.length?'<div class="empty sm"><p>Noben trejd ne ustreza filtru.</p></div>':`<div class="empty"><h2>Še ni trejdov</h2><p>Dodaj prvi trejd iz FX Replay: simbol, smer, setup in oceno, risk in R:R, rezultat ter slike grafa z razlago.</p><button class="btn primary" data-act="new-trade">${ICON.plus}Dodaj trejd</button></div>`)}`;
+  const segG=['all'].concat(GRADES).map(g=>`<button data-act="fg" data-v="${g}" class="${f.grade===g?'on':''}">${g==='all'?'All grades':g}</button>`).join('');
+  const segR=[['all','All'],['win','Win'],['loss','Loss'],['be','BE'],['missed','Edged']].map(([v,l])=>`<button data-act="fr" data-v="${v}" class="${f.result===v?'on':''}">${l}</button>`).join('');
+  const head='<div class="tl-row tl-head lbl" aria-hidden="true"><span>Date</span><span>Symbol</span><span>Setup</span><span>Grade</span><span>R:R</span><span>Result</span><span class="num">R</span><span class="num">P&amp;L</span><span class="num">Images</span></div>';
+  return `<div class="toolbar"><label class="search">${ICON.search}<input id="q" type="search" placeholder="Search symbol, setup or notes" value="${esc(f.q)}" autocomplete="off" aria-label="Search trades"></label><div class="seg" role="group" aria-label="Filter by grade">${segG}</div><div class="seg" role="group" aria-label="Filter by result">${segR}</div><div class="seg view-seg" role="group" aria-label="View"><button data-act="tv" data-v="cards" class="${S.tview==='cards'?'on':''}">Cards</button><button data-act="tv" data-v="table" class="${S.tview==='table'?'on':''}">Table</button></div></div>
+  <div class="fsum"><span><b>${list.length}</b> ${plural(list.length)}</span><span>Win rate <b>${pct(st.winRate)}</b></span><span>P&amp;L <b class="${sgn(st.net)}">${money(st.net,a,{sign:true})}</b></span><span>Avg. <b class="${st.avgR==null?'':sgn(st.avgR)}">${st.avgR==null?'—':fmtR(st.avgR)}</b></span><span>Avg. R:R <b>${fmtRR(st.avgRR)}</b></span></div>
+  ${list.length?(S.tview==='cards'?`<div class="tcards">${list.map(t=>tCard(t,a)).join('')}</div>`:`<div class="card tlist">${head}${list.map(t=>tRow(t,a)).join('')}</div>`):(all.length?'<div class="empty sm"><p>No trade matches the filter.</p></div>':`<div class="empty"><h2>No trades yet</h2><p>Add your first trade: symbol, direction, setup and grade, risk and R:R, result and chart screenshots with notes.</p><button class="btn primary" data-act="new-trade">${ICON.plus}Add trade</button></div>`)}`;
 }
 
 /* calendar */
@@ -1442,17 +1446,17 @@ function vCalendar(){
       const breach=d&&st.dailyLimit>0&&-d.pnl>=st.dailyLimit;
       const wr=d&&(d.w+d.l)?Math.round(d.w/(d.w+d.l)*100)+'%':'';
       const hasNote=!!dayNote(a.id,k);
-      cells+=`<button class="day${cls}${k===tk?' today':''}${breach?' breach':''}" data-act="day" data-date="${k}" aria-label="${esc(fLong.format(parseKey(k)))}${d?', '+esc(money(d.pnl,a,{sign:true}))+', '+d.n+' '+plural(d.n):''}${hasNote?', dnevni zapisek':''}"><span class="dn-row"><span class="dn">${dn}</span>${hasNote?'<span class="nd" title="Dnevni zapisek"></span>':''}</span>${d?`<b class="dp"><span class="full">${money(d.pnl,a,{sign:true,dec:0})}</span><span class="short">${moneyK(d.pnl,a)}</span></b><small>${d.n} ${plural(d.n)}${wr?' · '+wr:''}</small>`:''}</button>`;
+      cells+=`<button class="day${cls}${k===tk?' today':''}${breach?' breach':''}" data-act="day" data-date="${k}" aria-label="${esc(fLong.format(parseKey(k)))}${d?', '+esc(money(d.pnl,a,{sign:true}))+', '+d.n+' '+plural(d.n):''}${hasNote?', daily note':''}"><span class="dn-row"><span class="dn">${dn}</span>${hasNote?'<span class="nd" title="Daily note"></span>':''}</span>${d?`<b class="dp"><span class="full">${money(d.pnl,a,{sign:true,dec:0})}</span><span class="short">${moneyK(d.pnl,a)}</span></b><small>${d.n} ${plural(d.n)}${wr?' · '+wr:''}</small>`:''}</button>`;
     }
-    cells+=`<div class="wk"><span class="lbl">Teden ${w+1}</span><b class="${sgn(wP)}">${wD?money(wP,a,{sign:true,dec:0}):'—'}</b><small>${wD?wD+' '+pluralDays(wD):'brez trejdov'}</small></div>`;
+    cells+=`<div class="wk"><span class="lbl">Week ${w+1}</span><b class="${sgn(wP)}">${wD?money(wP,a,{sign:true,dec:0}):'—'}</b><small>${wD?wD+' '+pluralDays(wD):'no trades'}</small></div>`;
   }
   const latest=T.slice().sort(cmpTrade).pop();
-  const lastBtn=latest&&latest.date.slice(0,7)!==y+'-'+pad(mo+1)?`<button class="btn sm ghost" data-act="cal-last">Zadnji trejd</button>`:'';
-  const head=WEEKDAYS.map(d=>`<div class="cal-h lbl">${d}</div>`).join('')+'<div class="cal-h lbl wkh">Teden</div>';
-  return `<div class="cal-top"><div class="cal-nav"><button class="icon-btn" data-act="cal" data-d="-1" aria-label="Prejšnji mesec">${ICON.left}</button><h2>${esc(cap(fMonth.format(m)))}</h2><button class="icon-btn" data-act="cal" data-d="1" aria-label="Naslednji mesec">${ICON.right}</button><button class="btn sm" data-act="cal-today">Danes</button>${lastBtn}</div>
-  <div class="cal-stats"><div><span class="lbl">P&amp;L meseca</span><b class="${sgn(mP)}">${money(mP,a,{sign:true,dec:0})}</b></div><div><span class="lbl">Trgovalni dnevi</span><b>${mDays}</b></div><div><span class="lbl">Zeleni dnevi</span><b>${mDays?mGreen+' / '+mDays:'—'}</b></div><div><span class="lbl">Win rate</span><b>${pct((mW+mL)?mW/(mW+mL):null)}</b></div><div><span class="lbl">Trejdi</span><b>${mN}</b></div></div></div>
+  const lastBtn=latest&&latest.date.slice(0,7)!==y+'-'+pad(mo+1)?`<button class="btn sm ghost" data-act="cal-last">Last trade</button>`:'';
+  const head=WEEKDAYS.map(d=>`<div class="cal-h lbl">${d}</div>`).join('')+'<div class="cal-h lbl wkh">Week</div>';
+  return `<div class="cal-top"><div class="cal-nav"><button class="icon-btn" data-act="cal" data-d="-1" aria-label="Previous month">${ICON.left}</button><h2>${esc(cap(fMonth.format(m)))}</h2><button class="icon-btn" data-act="cal" data-d="1" aria-label="Next month">${ICON.right}</button><button class="btn sm" data-act="cal-today">Today</button>${lastBtn}</div>
+  <div class="cal-stats"><div><span class="lbl">Month P&amp;L</span><b class="${sgn(mP)}">${money(mP,a,{sign:true,dec:0})}</b></div><div><span class="lbl">Trading days</span><b>${mDays}</b></div><div><span class="lbl">Green days</span><b>${mDays?mGreen+' / '+mDays:'—'}</b></div><div><span class="lbl">Win rate</span><b>${pct((mW+mL)?mW/(mW+mL):null)}</b></div><div><span class="lbl">Trades</span><b>${mN}</b></div></div></div>
   <div class="cal">${head}${cells}</div>
-  <div class="legend"><span><i class="lp"></i>Zelen dan</span><span><i class="ln"></i>Rdeč dan</span>${st.dailyLimit>0?`<span><i class="lb"></i>Čez dnevni limit (${money(st.dailyLimit,a,{dec:0})})</span>`:''}<span><i class="lnote"></i>Dnevni zapisek</span><span>Klikni dan za trejde in dnevni zapisek.</span></div>`;
+  <div class="legend"><span><i class="lp"></i>Green day</span><span><i class="ln"></i>Red day</span>${st.dailyLimit>0?`<span><i class="lb"></i>Over daily limit (${money(st.dailyLimit,a,{dec:0})})</span>`:''}<span><i class="lnote"></i>Daily note</span><span>Click a day for its trades and daily note.</span></div>`;
 }
 const dayId=(accId,date)=>accId+'__'+date;
 const dayNote=(accId,date)=>{const d=S.days.find(x=>x.id===dayId(accId,date));return d&&d.note||'';};
@@ -1460,7 +1464,7 @@ const daySavers=new Map();
 function setDaySave(msg,isErr){const el=$('#dayNoteState');if(!el)return;el.textContent=msg;el.classList.toggle('neg',!!isErr);}
 function saveDayNote(accId,date,text){
   const id=dayId(accId,date);let sv=daySavers.get(id);if(!sv){sv={timer:0,saving:null,pending:null};daySavers.set(id,sv);}
-  sv.pending=text;clearTimeout(sv.timer);setDaySave('Shranjujem…');
+  sv.pending=text;clearTimeout(sv.timer);setDaySave('Saving…');
   sv.timer=setTimeout(()=>flushDay(accId,date,sv),700);
 }
 async function flushDay(accId,date,sv){
@@ -1471,7 +1475,7 @@ async function flushDay(accId,date,sv){
     try{
       if(text.trim()){const doc={accountId:accId,date,note:text,updatedAt:Date.now()};const old=S.days.find(x=>x.id===id);if(old&&old.example)doc.example=true;await Store.put('days',id,doc);upsertLocal('days',id,doc);}
       else if(S.days.some(x=>x.id===id)){await Store.remove('days',id);dropLocal('days',id);}
-      setDaySave('Shranjeno');render();
+      setDaySave('Saved');render();
     }catch(e){if(sv.pending==null)sv.pending=text;setDaySave(errMsg(e),true);}
   })();
   await sv.saving;sv.saving=null;
@@ -1479,11 +1483,11 @@ async function flushDay(accId,date,sv){
 function openDay(k){
   const a=acc();if(!a)return;
   const T=accTrades().filter(t=>t.date===k).sort(cmpTrade),p=T.reduce((s,t)=>s+num(t.pnl),0),accId=a.id;
-  const L=openLayer(`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dm-t"><div class="m-h"><div><h3 id="dm-t">${esc(cap(fLong.format(parseKey(k))))}</h3><p class="muted">${T.length?`${T.length} ${plural(T.length)} · <span class="${sgn(p)}">${money(p,a,{sign:true})}</span>`:'Ta dan ni trejdov.'}</p></div><button class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
-  <div class="m-b td-body">${T.length?`<div class="mini-list">${T.map(t=>miniRow(t,a)).join('')}</div>`:'<div class="empty sm"><p>Za ta dan še nimaš vpisanega trejda.</p></div>'}
-    <section class="td-note"><label class="lbl" for="day-note">Dnevni zapisek</label><textarea class="inline-ta" id="day-note" rows="3" placeholder="Kako je bil trg? Novice, razpoloženje, kaj si opazil, kaj boš jutri naredil drugače…">${esc(dayNote(accId,k))}</textarea><span class="hint" id="dayNoteState">Shrani se samo</span></section>
+  const L=openLayer(`<div class="modal" role="dialog" aria-modal="true" aria-labelledby="dm-t"><div class="m-h"><div><h3 id="dm-t">${esc(cap(fLong.format(parseKey(k))))}</h3><p class="muted">${T.length?`${T.length} ${plural(T.length)} · <span class="${sgn(p)}">${money(p,a,{sign:true})}</span>`:'No trades on this day.'}</p></div><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
+  <div class="m-b td-body">${T.length?`<div class="mini-list">${T.map(t=>miniRow(t,a)).join('')}</div>`:'<div class="empty sm"><p>You haven’t logged a trade for this day.</p></div>'}
+    <section class="td-note"><label class="lbl" for="day-note">Daily note</label><textarea class="inline-ta" id="day-note" rows="3" placeholder="How was the market? News, mood, what you noticed, what you’ll do differently tomorrow…">${esc(dayNote(accId,k))}</textarea><span class="hint" id="dayNoteState">Saves automatically</span></section>
   </div>
-  <div class="m-f end"><button class="btn primary" data-act="new-trade" data-date="${k}">${ICON.plus}Dodaj trejd na ta dan</button></div></div>`,{onClose:()=>{const sv=daySavers.get(dayId(accId,k));if(sv)flushDay(accId,k,sv);}});
+  <div class="m-f end"><button class="btn primary" data-act="new-trade" data-date="${k}">${ICON.plus}Add a trade for this day</button></div></div>`,{onClose:()=>{const sv=daySavers.get(dayId(accId,k));if(sv)flushDay(accId,k,sv);}});
   const ta=L.querySelector('#day-note');autosize(ta);
   ta.addEventListener('input',()=>{autosize(ta);saveDayNote(accId,k,ta.value);});
 }
@@ -1495,52 +1499,52 @@ function vAccounts(){
     const st=stats(a,accTrades(a.id)),r=rules(a,st),active=a.id===S.activeId;
     const pf=st.pf==null?'—':st.pf===Infinity?'∞':st.pf.toFixed(2);
     return `<article class="card acc${active?' active':''}">
-      <header class="acc-h"><div><h3>${esc(a.name)}</h3><p class="muted">${esc([a.firm,a.phase].filter(Boolean).join(' · ')||'—')}</p></div>${active?'<span class="tag on">Aktiven</span>':''}</header>
-      <div class="acc-bal"><span class="lbl">Stanje</span><b>${money(st.balance,a)}</b><span class="s ${sgn(st.net)}">${money(st.net,a,{sign:true})} (${pctS(st.size?st.net/st.size:null)})</span></div>
+      <header class="acc-h"><div><h3>${esc(a.name)}</h3><p class="muted">${esc([a.firm,a.phase].filter(Boolean).join(' · ')||'—')}</p></div>${active?'<span class="tag on">Active</span>':''}</header>
+      <div class="acc-bal"><span class="lbl">Balance</span><b>${money(st.balance,a)}</b><span class="s ${sgn(st.net)}">${money(st.net,a,{sign:true})} (${pctS(st.size?st.net/st.size:null)})</span></div>
       <dl class="acc-dl">
-        <div><dt class="lbl">Velikost</dt><dd>${money(a.size,a,{dec:0})}</dd></div>
-        <div><dt class="lbl">Risk / trejd</dt><dd>${trimZeros(num(a.riskPct).toFixed(2))}% · ${moneyK(r.riskAmt,a).replace('+','')}</dd></div>
-        <div><dt class="lbl">Ciljni R:R</dt><dd>${fmtRR(a.defaultRR)}</dd></div>
+        <div><dt class="lbl">Size</dt><dd>${money(a.size,a,{dec:0})}</dd></div>
+        <div><dt class="lbl">Risk / trade</dt><dd>${trimZeros(num(a.riskPct).toFixed(2))}% · ${moneyK(r.riskAmt,a).replace('+','')}</dd></div>
+        <div><dt class="lbl">Target R:R</dt><dd>${fmtRR(a.defaultRR)}</dd></div>
         <div><dt class="lbl">Win rate</dt><dd>${pct(st.winRate)}</dd></div>
-        <div><dt class="lbl">Trejdi</dt><dd>${st.n}</dd></div>
+        <div><dt class="lbl">Trades</dt><dd>${st.n}</dd></div>
         <div><dt class="lbl">Profit factor</dt><dd>${pf}</dd></div>
       </dl>
       <div class="acc-meters">
         ${r.target?meter('Profit target',`${money(Math.max(0,st.net),a,{dec:0})} / ${money(r.target.amt,a,{dec:0})}`,r.target.p,'win'):''}
         ${r.dd?meter('Max drawdown',`${money(r.dd.used,a,{dec:0})} / ${money(r.dd.lim,a,{dec:0})}`,r.dd.p,sev(r.dd.p)):''}
-        ${r.daily?meter('Dnevna izguba · najslabši dan',`${money(Math.max(0,-r.daily.worst),a,{dec:0})} / ${money(r.daily.lim,a,{dec:0})}`,r.daily.p,sev(r.daily.p)):''}
+        ${r.daily?meter('Daily loss · worst day',`${money(Math.max(0,-r.daily.worst),a,{dec:0})} / ${money(r.daily.lim,a,{dec:0})}`,r.daily.p,sev(r.daily.p)):''}
       </div>
-      <footer class="acc-f">${active?`<button class="btn sm" data-act="go" data-v="dashboard">Odpri pregled</button>`:`<button class="btn sm" data-act="activate" data-id="${esc(a.id)}">Preklopi na ta račun</button>`}<button class="btn sm ghost" data-act="edit-account" data-id="${esc(a.id)}">${ICON.edit}Uredi</button></footer>
+      <footer class="acc-f">${active?`<button class="btn sm" data-act="go" data-v="dashboard">Open overview</button>`:`<button class="btn sm" data-act="activate" data-id="${esc(a.id)}">Switch to this account</button>`}<button class="btn sm ghost" data-act="edit-account" data-id="${esc(a.id)}">${ICON.edit}Edit</button></footer>
     </article>`;}).join('')}
-    <button class="acc-new" data-act="new-account">${ICON.plus}<b>Dodaj račun</b><span>Challenge, verification, funded ali osebni račun</span></button></div>${backupCard()}`;
+    <button class="acc-new" data-act="new-account">${ICON.plus}<b>Add account</b><span>Challenge, verification, funded or personal account</span></button></div>${backupCard()}`;
 }
 
 function backupCard(){
-  const info=APP?'Journal je shranjen na tem računalniku. Kopija JSON vsebuje vse: račune, trejde, zapiske in slike. Shrani jo na varno mesto, npr. USB ali Google Drive, in jo tukaj naložiš nazaj, če zamenjaš računalnik.':'Prenesi vse račune, trejde, zapiske in slike. CSV odpreš v Excelu, JSON je celotna kopija, ki jo lahko kasneje naložiš nazaj.';
+  const info=APP?'Your journal is stored on this device. The JSON backup holds everything: accounts, trades, notes and images. Keep it somewhere safe, such as a USB stick or Google Drive, and load it here if you change computers.':'Download all accounts, trades, notes and images. CSV opens in Excel; JSON is a full backup you can load again later.';
   const last=num(LS.get('fj.lastBackup',0));
-  return `<section class="card backup"><div><h2>Varnostna kopija</h2><p class="muted">${info}${last?` Zadnja kopija: ${esc(fmtDate(dkey(new Date(last)),true))}.`:''}</p></div><div class="banner-act">${Store.canDownload?`<button class="btn sm" data-act="export" data-v="json">Shrani kopijo (JSON)</button><button class="btn sm" data-act="export" data-v="csv">Izvozi v Excel (CSV)</button>`:''}<label class="btn sm ghost" for="importFile">Naloži kopijo</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>`;
+  return `<section class="card backup"><div><h2>Backup</h2><p class="muted">${info}${last?` Last backup: ${esc(fmtDate(dkey(new Date(last)),true))}.`:''}</p></div><div class="banner-act">${Store.canDownload?`<button class="btn sm" data-act="export" data-v="json">Save backup (JSON)</button><button class="btn sm" data-act="export" data-v="csv">Export to Excel (CSV)</button>`:''}<label class="btn sm ghost" for="importFile">Load backup</label><input type="file" id="importFile" accept=".json,application/json" hidden></div></section>`;
 }
 function blobToDataURL(b){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(b);});}
 function dataURLToBlob(u){const m=/^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(String(u));if(!m)throw new Error('bad image');const bin=m[2]?atob(m[3]):decodeURIComponent(m[3]);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:m[1]||'image/png'});}
 async function importData(file){
   if(!file)return;let d;
-  try{d=JSON.parse(await file.text());}catch(e){toast('Datoteke ni mogoče prebrati. Izberi kopijo JSON iz Funded Journal.','err');return;}
-  if(!d||d.app!=='Funded Journal'||!Array.isArray(d.trades)||!Array.isArray(d.accounts)){toast('To ni kopija iz Funded Journal.','err');return;}
+  try{d=JSON.parse(await file.text());}catch(e){toast('Can’t read the file. Choose a JSON backup from Funded Journal.','err');return;}
+  if(!d||d.app!=='Funded Journal'||!Array.isArray(d.trades)||!Array.isArray(d.accounts)){toast('This isn’t a Funded Journal backup.','err');return;}
   const A=d.accounts,T=d.trades,Dd=Array.isArray(d.days)?d.days:[],imgs=d.images&&typeof d.images==='object'?d.images:{},keys=Object.keys(imgs);
-  const when=d.exportedAt?fmtDate(String(d.exportedAt).slice(0,10),true):'neznan datum';
-  const ok=await askConfirm({title:'Naložim varnostno kopijo?',body:`Kopija z dne ${when}: računi ${A.length}, trejdi ${T.length}, slike ${keys.length}. Trejdi z istim ID se prepišejo, ostali tvoji podatki ostanejo.`,yes:'Naloži',danger:false});
+  const when=d.exportedAt?fmtDate(String(d.exportedAt).slice(0,10),true):'unknown date';
+  const ok=await askConfirm({title:'Load this backup?',body:`Backup from ${when}: ${A.length} accounts, ${T.length} trades, ${keys.length} images. Trades with the same ID are overwritten, the rest of your data stays.`,yes:'Load',danger:false});
   if(!ok)return;
   try{
     const map={};let n=0;
-    for(const id of keys){n++;toast(`Nalagam slike ${n}/${keys.length}…`);try{const v=imgs[id];map[id]=await withRetry(()=>Store.importBlob(id,dataURLToBlob(v&&v.data||v)));}catch(e){}}
-    const clean=o=>{const x=Object.assign({},o);delete x.id;return x;};
+    for(const id of keys){n++;toast(`Loading images ${n}/${keys.length}…`);try{const v=imgs[id];map[id]=await withRetry(()=>Store.importBlob(id,dataURLToBlob(v&&v.data||v)));}catch(e){}}
+    const clean=o=>{const x=Object.assign({},o);delete x.id;return upgrade(x);};
     for(const x of A){if(!x||!x.id)continue;const doc=clean(x);await Store.put('accounts',x.id,doc);upsertLocal('accounts',x.id,doc);}
     n=0;
-    for(const x of T){if(!x||!x.id)continue;n++;if(n%10===0)toast(`Nalagam trejde ${n}/${T.length}…`);const doc=clean(x);doc.images=(doc.images||[]).map(im=>Object.assign({id:map[im.id]||im.id,caption:im.caption||''},im.entryX!=null?{entryX:im.entryX}:{}));await Store.put('trades',x.id,doc);upsertLocal('trades',x.id,doc);}
+    for(const x of T){if(!x||!x.id)continue;n++;if(n%10===0)toast(`Loading trades ${n}/${T.length}…`);const doc=clean(x);doc.images=(doc.images||[]).map(im=>Object.assign({id:map[im.id]||im.id,caption:im.caption||''},im.entryX!=null?{entryX:im.entryX}:{}));await Store.put('trades',x.id,doc);upsertLocal('trades',x.id,doc);}
     for(const x of Dd){if(!x||!x.id)continue;const doc=clean(x);await Store.put('days',x.id,doc);upsertLocal('days',x.id,doc);}
     for(const x of (Array.isArray(d.checkins)?d.checkins:[])){if(!x||!x.id)continue;const doc=clean(x);await Store.put('checkins',x.id,doc);upsertLocal('checkins',x.id,doc);}
     if(!S.accounts.find(x=>x.id===S.activeId)&&A[0])S.activeId=A[0].id;
-    toast('Varnostna kopija naložena');render();
+    toast('Backup loaded');render();
   }catch(e){toast(errMsg(e),'err');}
 }
 async function exportData(kind){
@@ -1549,25 +1553,25 @@ async function exportData(kind){
     const q=v=>{const x=String(v==null?'':v);return /[";\n\r]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;};
     const dn=v=>v==null||v===''?'':String(v).replace('.',',');
     const accName=id=>(S.accounts.find(a=>a.id===id)||{}).name||'';
-    const cols=['Račun','Datum','Ura','Simbol','Smer','Seja','Setup','Ocena','Tip','Pogoji','Risk %','R:R','Rezultat','R','P&L','Sledil planu','Napake','Zakaj sem vzel','Lekcija','Opombe','Slike'];
-    const rows=S.trades.slice().sort(cmpTrade).map(t=>[accName(t.accountId),t.date,t.time,t.symbol,t.direction==='short'?'Short':'Long',t.session,t.setup,t.grade,ttypeLabel(t.ttype),(t.confluences||[]).join(', '),dn(t.riskPct),dn(t.rr),({win:'Win',loss:'Loss',be:'BE',missed:'Edged'})[t.result]||'',dn(t.r),dn(t.pnl),t.followedPlan===false?'Ne':'Da',(t.mistakes||[]).join(', '),t.reason,t.lesson,t.notes,(t.images||[]).length]);
-    data='﻿'+[cols].concat(rows).map(r=>r.map(q).join(';')).join('\r\n');name=`funded-journal-trejdi-${stamp}.csv`;
+    const cols=['Account','Date','Time','Symbol','Direction','Session','Setup','Grade','Type','Conditions','Risk %','R:R','Result','R','P&L','Followed plan','Mistakes','Why I took it','Lesson','Notes','Images'];
+    const rows=S.trades.slice().sort(cmpTrade).map(t=>[accName(t.accountId),t.date,t.time,t.symbol,t.direction==='short'?'Short':'Long',t.session,t.setup,t.grade,ttypeLabel(t.ttype),(t.confluences||[]).join(', '),dn(t.riskPct),dn(t.rr),({win:'Win',loss:'Loss',be:'BE',missed:'Edged'})[t.result]||'',dn(t.r),dn(t.pnl),t.followedPlan===false?'No':'Yes',(t.mistakes||[]).join(', '),t.reason,t.lesson,t.notes,(t.images||[]).length]);
+    data='﻿'+[cols].concat(rows).map(r=>r.map(q).join(';')).join('\r\n');name=`funded-journal-trades-${stamp}.csv`;
   }else{
-    toast('Pripravljam kopijo s slikami…');
+    toast('Preparing the backup with images…');
     const ids=Array.from(new Set(S.trades.flatMap(t=>(t.images||[]).map(i=>i.id)).filter(Boolean))),images={};
     for(const id of ids){const b=await Store.blobOf(id);if(b){try{images[id]={type:b.type||'image/png',data:await blobToDataURL(b)};}catch(e){}}}
-    data=JSON.stringify({app:'Funded Journal',version:2,exportedAt:new Date().toISOString(),accounts:S.accounts,trades:S.trades,days:S.days,checkins:S.checkins,images});name=`funded-journal-kopija-${stamp}.json`;
+    data=JSON.stringify({app:'Funded Journal',version:2,exportedAt:new Date().toISOString(),accounts:S.accounts,trades:S.trades,days:S.days,checkins:S.checkins,images});name=`funded-journal-backup-${stamp}.json`;
   }
   if(Store.mode==='cloud'){
-    if(!Store.downloads){toast('Prenos v tem pogledu ni na voljo.','err');return;}
-    try{await Store.downloads.save({filename:name,data});if(kind==='json'){LS.set('fj.lastBackup',Date.now());render();}toast('Datoteka shranjena');}
-    catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'Prenos je že odprt. Počakaj trenutek.':'Prenos ni uspel'+(c?' ('+c+')':'')+'.','err');}
+    if(!Store.downloads){toast('Downloads aren’t available in this view.','err');return;}
+    try{await Store.downloads.save({filename:name,data});if(kind==='json'){LS.set('fj.lastBackup',Date.now());render();}toast('File saved');}
+    catch(e){const c=e&&e.code;if(c==='declined')return;toast(c==='rate_limited'?'A download is already open. Wait a moment.':'Download failed'+(c?' ('+c+')':'')+'.','err');}
     return;
   }
   const url=URL.createObjectURL(new Blob([data],{type:kind==='csv'?'text/csv':'application/json'}));
   const el=document.createElement('a');el.href=url;el.download=name;document.body.appendChild(el);el.click();el.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
   if(kind==='json'){LS.set('fj.lastBackup',Date.now());render();}
-  toast('Kopija shranjena v mapo Prenosi');
+  toast('Saved to your Downloads folder');
 }
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='importFile'){const f=e.target.files&&e.target.files[0];e.target.value='';importData(f);}});
 
@@ -1588,7 +1592,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.
 let D=null;
 const autosize=ta=>{ta.style.height='auto';ta.style.height=(ta.scrollHeight+2)+'px';};
 function setSaveState(st,msg,isErr){if(D!==st)return;const el=$('#dSave');if(!el)return;el.textContent=msg;el.classList.toggle('err',!!isErr);}
-function markDirty(st,delay){if(st.deleted)return;st.dirty=true;clearTimeout(st.timer);setSaveState(st,'Shranjujem…');st.timer=setTimeout(()=>flushDetail(st),delay==null?700:delay);}
+function markDirty(st,delay){if(st.deleted)return;st.dirty=true;clearTimeout(st.timer);setSaveState(st,'Saving…');st.timer=setTimeout(()=>flushDetail(st),delay==null?700:delay);}
 async function flushDetail(st){
   clearTimeout(st.timer);
   if(st.deleted||!st.dirty)return;
@@ -1596,7 +1600,7 @@ async function flushDetail(st){
   st.dirty=false;
   const doc=Object.assign({},st.t,{updatedAt:Date.now()});
   st.saving=(async()=>{
-    try{await Store.put('trades',st.id,doc);upsertLocal('trades',st.id,doc);setSaveState(st,'Shranjeno');render();}
+    try{await Store.put('trades',st.id,doc);upsertLocal('trades',st.id,doc);setSaveState(st,'Saved');render();}
     catch(e){st.dirty=true;setSaveState(st,errMsg(e),true);}
   })();
   await st.saving;st.saving=null;
@@ -1611,22 +1615,22 @@ function openTrade(id){
   D=st;
   const T=st.t;
   const L=openLayer(`<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="td-t">
-  <div class="m-h"><div class="td-head"><h3 id="td-t">${esc(T.symbol||'—')}</h3>${dirTag(T.direction)}${gradeBadge(T.grade)}${resPill(T.result)}<span class="td-sum mono ${sgn(num(T.pnl))}">${money(T.pnl,a,{sign:true})} · ${fmtR(T.r)}</span></div><button class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
+  <div class="m-h"><div class="td-head"><h3 id="td-t">${esc(T.symbol||'—')}</h3>${dirTag(T.direction)}${gradeBadge(T.grade)}${resPill(T.result)}<span class="td-sum mono ${sgn(num(T.pnl))}">${money(T.pnl,a,{sign:true})} · ${fmtR(T.r)}</span></div><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
   <div class="m-b td-body">
-    <section class="td-imgs"><h4 class="lbl">Slike<span id="dImgCount"></span></h4><div class="td-imgs-list" id="dImgs" hidden></div>
-      ${Store.canUpload?`<label class="drop" id="dDrop"><input type="file" id="d-files" accept="image/png,image/jpeg,image/webp,image/gif" multiple><span class="drop-ic">${ICON.upload}</span><span><b>Dodaj sliko</b> · povleci sem, klikni ali prilepi s Ctrl+V</span><small>Dodaš jih lahko, kolikor želiš. Pod vsako sliko napiši, kaj kaže.</small></label>`:'<p class="muted" id="dNoUp">Nalaganje slik v tem pogledu ni na voljo.</p>'}
+    <section class="td-imgs"><h4 class="lbl">Images<span id="dImgCount"></span></h4><div class="td-imgs-list" id="dImgs" hidden></div>
+      ${Store.canUpload?`<label class="drop" id="dDrop"><input type="file" id="d-files" accept="image/png,image/jpeg,image/webp,image/gif" multiple><span class="drop-ic">${ICON.upload}</span><span><b>Add an image</b> · drag it here, click or paste with Ctrl+V</span><small>Add as many as you like. Write under each one what it shows.</small></label>`:'<p class="muted" id="dNoUp">Image upload isn’t available in this view.</p>'}
     </section>
-    ${noteField('reason','Zakaj sem vzel trejd','Kateri pogoji so bili izpolnjeni? HTF kontekst, likvidnost, vstopni trigger…',T.reason)}
-    ${noteField('lesson','Lekcija','Kaj je šlo dobro, kaj bi naredil drugače?',T.lesson)}
-    ${noteField('notes','Opombe','Karkoli še: emocije, management trejda, kaj si videl na grafu…',T.notes)}
-    <section class="td-note"><span class="lbl">Tip trejda</span><div class="seg fseg ttypes td-ttype" role="radiogroup" aria-label="Tip trejda">${TTYPES.map(([v,l])=>`<label><input type="radio" name="d-ttype" data-ttype value="${v}"${T.ttype===v?' checked':''}><span data-v="${v}">${l}</span></label>`).join('')}</div></section>
-    <section class="td-note"><span class="lbl">Kaj je trejd vseboval</span><div class="chips conf" role="group" aria-label="Kaj je trejd vseboval">${confChips('data-conf',T.confluences||[])}</div><div class="chip-add"><input type="text" placeholder="Dodaj svoj pogoj" aria-label="Dodaj svoj pogoj"><button type="button" class="btn sm" data-act="conf-add">Dodaj</button></div></section>
-    <section class="td-note"><span class="lbl">Napake</span><div class="chips" role="group" aria-label="Napake">${MISTAKES.map(m=>`<label class="chip"><input type="checkbox" data-mist value="${esc(m)}"${(T.mistakes||[]).includes(m)?' checked':''}><span>${esc(m)}</span></label>`).join('')}</div></section>
-    <div class="td-kpis"><div><span class="lbl">P&amp;L</span><b class="${sgn(num(T.pnl))}">${money(T.pnl,a,{sign:true})}</b></div><div><span class="lbl">Rezultat</span><b class="${sgn(num(T.r))}">${fmtR(T.r)}</b></div><div><span class="lbl">Planiran R:R</span><b>${fmtRR(T.rr)}</b></div><div><span class="lbl">Risk</span><b>${trimZeros(num(T.riskPct).toFixed(2))}% · ${money(riskAmtOf(a,T.riskPct),a,{dec:0})}</b></div></div>
+    ${noteField('reason','Why I took the trade','Which conditions were met? HTF context, liquidity, entry trigger…',T.reason)}
+    ${noteField('lesson','Lesson','What went well, what would you do differently?',T.lesson)}
+    ${noteField('notes','Notes','Anything else: emotions, trade management, what you saw on the chart…',T.notes)}
+    <section class="td-note"><span class="lbl">Trade type</span><div class="seg fseg ttypes td-ttype" role="radiogroup" aria-label="Trade type">${TTYPES.map(([v,l])=>`<label><input type="radio" name="d-ttype" data-ttype value="${v}"${T.ttype===v?' checked':''}><span data-v="${v}">${l}</span></label>`).join('')}</div></section>
+    <section class="td-note"><span class="lbl">What the trade had</span><div class="chips conf" role="group" aria-label="What the trade had">${confChips('data-conf',T.confluences||[])}</div><div class="chip-add"><input type="text" placeholder="Add your own condition" aria-label="Add your own condition"><button type="button" class="btn sm" data-act="conf-add">Add</button></div></section>
+    <section class="td-note"><span class="lbl">Mistakes</span><div class="chips" role="group" aria-label="Mistakes">${MISTAKES.map(m=>`<label class="chip"><input type="checkbox" data-mist value="${esc(m)}"${(T.mistakes||[]).includes(m)?' checked':''}><span>${esc(m)}</span></label>`).join('')}</div></section>
+    <div class="td-kpis"><div><span class="lbl">P&amp;L</span><b class="${sgn(num(T.pnl))}">${money(T.pnl,a,{sign:true})}</b></div><div><span class="lbl">Result</span><b class="${sgn(num(T.r))}">${fmtR(T.r)}</b></div><div><span class="lbl">Planned R:R</span><b>${fmtRR(T.rr)}</b></div><div><span class="lbl">Risk</span><b>${trimZeros(num(T.riskPct).toFixed(2))}% · ${money(riskAmtOf(a,T.riskPct),a,{dec:0})}</b></div></div>
     ${simSection(T,id,a)}
-    <dl class="td-meta"><div><dt class="lbl">Datum</dt><dd>${esc(cap(fLong.format(parseKey(T.date))))}${T.time?' · '+esc(T.time):''}</dd></div><div><dt class="lbl">Seja</dt><dd>${esc(T.session||'—')}</dd></div><div><dt class="lbl">Setup</dt><dd>${esc(T.setup||'—')}</dd></div><div><dt class="lbl">Račun</dt><dd>${esc(a?a.name:'—')}${S.accounts.length>1?` · <button class="link" data-act="edit-trade" data-id="${esc(id)}">Prestavi</button>`:''}</dd></div><div><dt class="lbl">Sledil planu</dt><dd>${T.followedPlan===false?'<span class="neg">Ne</span>':'<span class="pos">Da</span>'}</dd></div></dl>
+    <dl class="td-meta"><div><dt class="lbl">Date</dt><dd>${esc(cap(fLong.format(parseKey(T.date))))}${T.time?' · '+esc(T.time):''}</dd></div><div><dt class="lbl">Session</dt><dd>${esc(T.session||'—')}</dd></div><div><dt class="lbl">Setup</dt><dd>${esc(T.setup||'—')}</dd></div><div><dt class="lbl">Account</dt><dd>${esc(a?a.name:'—')}${S.accounts.length>1?` · <button class="link" data-act="edit-trade" data-id="${esc(id)}">Move</button>`:''}</dd></div><div><dt class="lbl">Followed plan</dt><dd>${T.followedPlan===false?'<span class="neg">No</span>':'<span class="pos">Yes</span>'}</dd></div></dl>
   </div>
-  <div class="m-f"><button class="btn ghost danger" data-act="del-trade" data-id="${esc(id)}">${ICON.trash}Izbriši</button><div class="m-f-r"><span class="save-state" id="dSave" aria-live="polite">Zapiski se shranijo sami</span><button class="btn" data-act="edit-trade" data-id="${esc(id)}">${ICON.edit}Uredi podatke</button></div></div></div>`,{onClose:()=>{flushDetail(st);if(D===st)D=null;}});
+  <div class="m-f"><button class="btn ghost danger" data-act="del-trade" data-id="${esc(id)}">${ICON.trash}Delete</button><div class="m-f-r"><span class="save-state" id="dSave" aria-live="polite">Notes save automatically</span><button class="btn" data-act="edit-trade" data-id="${esc(id)}">${ICON.edit}Edit details</button></div></div></div>`,{onClose:()=>{flushDetail(st);if(D===st)D=null;}});
   L._detail=st;
   renderDetailImgs(st);refreshSim(st,L);
   $$('textarea.inline-ta',L).forEach(autosize);
@@ -1651,36 +1655,36 @@ function openTrade(id){
 }
 function openEntryMarker(st,i,PL){
   const im=st.t.images[i];if(!im)return;let x=im.entryX!=null?im.entryX:null;
-  const L=openLayer(`<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="em-t"><div class="m-h"><div><h3 id="em-t">Kje si vstopil?</h3><p class="muted">Klikni na graf na sveči vstopa. Podobni trejdi se potem primerjajo samo po tem, kar si videl do vstopa.</p></div><button class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
-  <div class="m-b"><div class="em-wrap"><img data-img="${esc(im.id)}" alt="Graf" class="em-img"><span class="em-shade" hidden></span><i class="em-ln" hidden></i></div></div>
-  <div class="m-f"><button class="btn ghost danger" data-em="clear"${x==null?' hidden':''}>Odstrani oznako</button><div class="m-f-r"><button class="btn ghost" data-act="close">Prekliči</button><button class="btn primary" data-em="save" disabled>Shrani vstop</button></div></div></div>`);
+  const L=openLayer(`<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="em-t"><div class="m-h"><div><h3 id="em-t">Where did you enter?</h3><p class="muted">Click the entry candle on the chart. Similar trades are then compared only on what you saw up to the entry.</p></div><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
+  <div class="m-b"><div class="em-wrap"><img data-img="${esc(im.id)}" alt="Chart" class="em-img"><span class="em-shade" hidden></span><i class="em-ln" hidden></i></div></div>
+  <div class="m-f"><button class="btn ghost danger" data-em="clear"${x==null?' hidden':''}>Remove mark</button><div class="m-f-r"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-em="save" disabled>Save entry</button></div></div></div>`);
   const wrap=L.querySelector('.em-wrap'),ln=L.querySelector('.em-ln'),sh=L.querySelector('.em-shade'),sv=L.querySelector('[data-em="save"]');
   const draw=()=>{if(x==null)return;ln.hidden=sh.hidden=false;ln.style.left=sh.style.left=(x*100)+'%';sv.disabled=false;};draw();
   wrap.addEventListener('click',e=>{const r=wrap.getBoundingClientRect();x=Math.max(.05,Math.min(.98,(e.clientX-r.left)/r.width));draw();});
   L.addEventListener('click',e=>{
     const b=e.target.closest('[data-em]');if(!b)return;const cur=st.t.images[i];if(!cur||cur.id!==im.id){closeLayer(L);return;}
     if(b.dataset.em==='save')cur.entryX=Math.round(x*1000)/1000;else delete cur.entryX;
-    closeLayer(L);markDirty(st,0);renderDetailImgs(st);if(PL)refreshSim(st,PL);toast(b.dataset.em==='save'?'Vstop označen':'Oznaka odstranjena');
+    closeLayer(L);markDirty(st,0);renderDetailImgs(st);if(PL)refreshSim(st,PL);toast(b.dataset.em==='save'?'Entry marked':'Mark removed');
   });
 }
 function renderDetailImgs(st){
   if(!st||D!==st)return;const box=$('#dImgs');if(!box)return;
   const imgs=st.t.images;
-  swap(box,imgs.map((im,i)=>`<figure class="td-fig"><div class="td-imgw"><button class="td-img" data-act="lightbox" data-i="${i}" aria-label="Povečaj sliko ${i+1}"><img data-img="${esc(im.id)}" alt="${esc(im.caption||'Slika '+(i+1))}">${im.entryX!=null?`<i class="entry-ln" style="left:${(im.entryX*100).toFixed(1)}%"></i>`:''}</button><button class="td-rm" data-act="rm-dimg" data-i="${i}" aria-label="Odstrani sliko ${i+1}">${ICON.trash}</button></div><div class="td-cap"><span class="fc-n">Slika ${i+1}</span><textarea class="inline-ta" id="dc-${esc(im.id)}" data-dcap="${i}" rows="1" aria-label="Opis slike ${i+1}" placeholder="Napiši, kaj kaže ta slika in zakaj si vstopil…">${esc(im.caption||'')}</textarea><button class="link em-btn" data-act="mark-entry" data-i="${i}">${im.entryX!=null?'Vstop označen · spremeni':'Označi vstop'}</button></div></figure>`).join('')
-    +Array.from({length:st.uploading},()=>'<div class="td-up"><span class="spin"></span>Nalagam sliko…</div>').join(''));
+  swap(box,imgs.map((im,i)=>`<figure class="td-fig"><div class="td-imgw"><button class="td-img" data-act="lightbox" data-i="${i}" aria-label="Enlarge image ${i+1}"><img data-img="${esc(im.id)}" alt="${esc(im.caption||'Image '+(i+1))}">${im.entryX!=null?`<i class="entry-ln" style="left:${(im.entryX*100).toFixed(1)}%"></i>`:''}</button><button class="td-rm" data-act="rm-dimg" data-i="${i}" aria-label="Remove image ${i+1}">${ICON.trash}</button></div><div class="td-cap"><span class="fc-n">Image ${i+1}</span><textarea class="inline-ta" id="dc-${esc(im.id)}" data-dcap="${i}" rows="1" aria-label="Image ${i+1} description" placeholder="Write what this image shows and why you entered…">${esc(im.caption||'')}</textarea><button class="link em-btn" data-act="mark-entry" data-i="${i}">${im.entryX!=null?'Entry marked · change':'Mark entry'}</button></div></figure>`).join('')
+    +Array.from({length:st.uploading},()=>'<div class="td-up"><span class="spin"></span>Uploading image…</div>').join(''));
   box.hidden=!imgs.length&&!st.uploading;
   const c=$('#dImgCount');if(c)c.textContent=imgs.length?String(imgs.length):'';
-  const nu=$('#dNoUp');if(nu&&!imgs.length)nu.textContent='Ni slik. Nalaganje slik v tem pogledu ni na voljo.';
+  const nu=$('#dNoUp');if(nu&&!imgs.length)nu.textContent='No images. Image upload isn’t available in this view.';
   $$('textarea.inline-ta',box).forEach(autosize);
 }
 async function addDetailFiles(st,files){
   if(!st||st.deleted||!Store.canUpload)return;
   let bad=0,big=0;const list=[];
   Array.from(files||[]).forEach(f=>{if(!f||!IMG_TYPES.includes(f.type)){bad++;return;}if(f.size>MAX_IMG){big++;return;}list.push(f);});
-  if(big)toast('Slika je večja od 20 MB. Zmanjšaj jo in poskusi znova.','err');
-  else if(bad)toast('Dodaš lahko samo slike PNG, JPG, WebP ali GIF.','err');
+  if(big)toast('The image is larger than 20 MB. Make it smaller and try again.','err');
+  else if(bad)toast('You can only add PNG, JPG, WebP or GIF images.','err');
   if(!list.length)return;
-  st.uploading+=list.length;renderDetailImgs(st);setSaveState(st,'Nalagam sliko…');
+  st.uploading+=list.length;renderDetailImgs(st);setSaveState(st,'Uploading image…');
   let added=null;
   for(const f of list){
     try{const id=await withRetry(()=>Store.upload(f));if(st.deleted){Store.dropImage(id);}else{added={id,caption:''};st.t.images.push(added);}}
@@ -1689,11 +1693,11 @@ async function addDetailFiles(st,files){
   }
   if(!added)return;
   st.dirty=true;await flushDetail(st);
-  if(D===st){toast(list.length===1?'Slika dodana · napiši, kaj kaže':'Slike dodane');const ta=document.getElementById('dc-'+added.id);if(ta)ta.focus();}
+  if(D===st){toast(list.length===1?'Image added · write what it shows':'Images added');const ta=document.getElementById('dc-'+added.id);if(ta)ta.focus();}
 }
 async function removeDetailImg(i){
   const st=D;if(!st)return;const im=st.t.images[i];if(!im)return;
-  const ok=await askConfirm({title:`Odstranim sliko ${i+1}?`,body:'Slika in njen opis se izbrišeta iz tega trejda. Tega ni mogoče razveljaviti.',yes:'Odstrani'});
+  const ok=await askConfirm({title:`Remove image ${i+1}?`,body:'The image and its description are deleted from this trade. This can’t be undone.',yes:'Remove'});
   if(!ok||st.deleted)return;
   const k=st.t.images.indexOf(im);if(k<0)return;
   st.t.images.splice(k,1);renderDetailImgs(st);
@@ -1703,13 +1707,13 @@ async function removeDetailImg(i){
 function openLightbox(title,imgs,i){
   if(!imgs||!imgs.length)return;
   let idx=Math.max(0,Math.min(imgs.length-1,i||0));
-  const L=openLayer(`<div class="lb-wrap"><div class="lb-top"><span class="lb-count"></span><button class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div><div class="lb-stage"><button class="lb-nav prev" aria-label="Prejšnja slika">${ICON.left}</button><img class="lb-img" alt=""><button class="lb-nav next" aria-label="Naslednja slika">${ICON.right}</button></div><p class="lb-cap"></p></div>`,{cls:'lb'});
+  const L=openLayer(`<div class="lb-wrap"><div class="lb-top"><span class="lb-count"></span><button class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div><div class="lb-stage"><button class="lb-nav prev" aria-label="Previous image">${ICON.left}</button><img class="lb-img" alt=""><button class="lb-nav next" aria-label="Next image">${ICON.right}</button></div><p class="lb-cap"></p></div>`,{cls:'lb'});
   const show=async()=>{
     const im=imgs[idx],img=L.querySelector('.lb-img');
     img.classList.remove('img-missing');img.removeAttribute('src');img.alt=im.caption||'';
     const u=await Store.src(im.id);if(u)img.src=u;
     L.querySelector('.lb-cap').innerHTML=im.caption?nl2br(im.caption):'';
-    L.querySelector('.lb-count').textContent=`${title} · slika ${idx+1} / ${imgs.length}`;
+    L.querySelector('.lb-count').textContent=`${title} · image ${idx+1} / ${imgs.length}`;
     L.querySelectorAll('.lb-nav').forEach(b=>{b.hidden=imgs.length<2;});
   };
   L._nav=d=>{idx=(idx+d+imgs.length)%imgs.length;show();};
@@ -1735,46 +1739,46 @@ function openTradeForm(t,o){
   const setups=Array.from(new Set(S.trades.map(x=>x.setup).filter(Boolean))).sort();
   const syms=Array.from(new Set(S.trades.map(x=>x.symbol).filter(Boolean).concat(SYMBOLS)));
   const L=openLayer(`<form class="modal wide" id="tradeForm" novalidate role="dialog" aria-modal="true" aria-labelledby="tf-t" autocomplete="off">
-  <div class="m-h"><div><h3 id="tf-t">${isNew?'Nov trejd':'Uredi trejd'}</h3><p class="muted" id="tfSub">${esc(a.name)} · risk ${trimZeros(num(a.riskPct).toFixed(2))}% = ${money(riskAmtOf(a,a.riskPct),a,{dec:0})} na trejd</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
+  <div class="m-h"><div><h3 id="tf-t">${isNew?'New trade':'Edit trade'}</h3><p class="muted" id="tfSub">${esc(a.name)} · risk ${trimZeros(num(a.riskPct).toFixed(2))}% = ${money(riskAmtOf(a,a.riskPct),a,{dec:0})} per trade</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
   <div class="m-b form">
-    ${S.accounts.length>1?`<div class="fg g2">${field('Račun',`<select id="f-acc" name="accountId">${sortedAccounts().map(x=>`<option value="${esc(x.id)}"${x.id===a.id?' selected':''}>${esc(x.name||'Račun')} · ${esc(money(x.size,x,{dec:0}))}</option>`).join('')}</select>`,{for:'f-acc',hint:isNew?'':'Če si trejd vpisal na napačen račun, ga tukaj prestaviš.'})}</div>`:''}
+    ${S.accounts.length>1?`<div class="fg g2">${field('Account',`<select id="f-acc" name="accountId">${sortedAccounts().map(x=>`<option value="${esc(x.id)}"${x.id===a.id?' selected':''}>${esc(x.name||'Account')} · ${esc(money(x.size,x,{dec:0}))}</option>`).join('')}</select>`,{for:'f-acc',hint:isNew?'':'Logged the trade on the wrong account? Move it here.'})}</div>`:''}
     <div class="fg g3">
-      ${field('Datum',`<input type="date" id="f-date" name="date" value="${esc(d.date)}" required>`,{for:'f-date'})}
-      ${field('Ura',`<input type="time" id="f-time" name="time" value="${esc(d.time||'')}">`,{for:'f-time'})}
-      ${field('Simbol',`<input type="text" id="f-symbol" name="symbol" list="dl-sym" value="${esc(d.symbol)}" placeholder="EURUSD" required${isNew?' autofocus':''}>`,{for:'f-symbol'})}
+      ${field('Date',`<input type="date" id="f-date" name="date" value="${esc(d.date)}" required>`,{for:'f-date'})}
+      ${field('Time',`<input type="time" id="f-time" name="time" value="${esc(d.time||'')}">`,{for:'f-time'})}
+      ${field('Symbol',`<input type="text" id="f-symbol" name="symbol" list="dl-sym" value="${esc(d.symbol)}" placeholder="MNQ" required${isNew?' autofocus':''}>`,{for:'f-symbol'})}
     </div>
     <div class="fg g2">
-      ${field('Smer',seg('direction',[['long','▲ Long'],['short','▼ Short']],d.direction,'dirs','Smer'))}
-      ${field('Seja',seg('session',SESSIONS.map(s=>[s,s]),d.session,'','Seja'))}
+      ${field('Direction',seg('direction',[['long','▲ Long'],['short','▼ Short']],d.direction,'dirs','Direction'))}
+      ${field('Session',seg('session',SESSIONS.map(s=>[s,s]),d.session,'','Session'))}
     </div>
     <div class="fg g2">
-      ${field('Setup',`<input type="text" id="f-setup" name="setup" list="dl-setup" value="${esc(d.setup)}" placeholder="npr. Liquidity sweep + FVG">`,{for:'f-setup'})}
-      ${field('Ocena setupa',seg('grade',GRADES.map(g=>[g,g]),d.grade,'grades','Ocena setupa'))}
+      ${field('Setup',`<input type="text" id="f-setup" name="setup" list="dl-setup" value="${esc(d.setup)}" placeholder="e.g. Liquidity sweep + FVG">`,{for:'f-setup'})}
+      ${field('Setup grade',seg('grade',GRADES.map(g=>[g,g]),d.grade,'grades','Setup grade'))}
     </div>
-    <div class="fg g2">${field('Tip trejda',seg('ttype',TTYPES,d.ttype||'','ttypes','Tip trejda'))}</div>
-    <div class="field"><span class="lbl">Kaj je trejd vseboval</span><div class="chips conf" role="group" aria-label="Kaj je trejd vseboval">${confChips('name="conf"',d.confluences||[])}</div><div class="chip-add"><input type="text" id="f-conf-new" placeholder="Dodaj svoj pogoj, npr. Asia high" aria-label="Dodaj svoj pogoj"><button type="button" class="btn sm" data-act="conf-add">Dodaj</button></div></div>
+    <div class="fg g2">${field('Trade type',seg('ttype',TTYPES,d.ttype||'','ttypes','Trade type'))}</div>
+    <div class="field"><span class="lbl">What the trade had</span><div class="chips conf" role="group" aria-label="What the trade had">${confChips('name="conf"',d.confluences||[])}</div><div class="chip-add"><input type="text" id="f-conf-new" placeholder="Add your own condition, e.g. Asia high" aria-label="Add your own condition"><button type="button" class="btn sm" data-act="conf-add">Add</button></div></div>
     <div id="fSim" role="status" hidden></div>
     <div class="fg g4">
       ${field('Risk',`<div class="affix"><input type="number" id="f-risk" name="riskPct" step="0.01" min="0" inputmode="decimal" value="${esc(d.riskPct)}"><span>%</span></div>`,{for:'f-risk',hint:'<span id="riskAmt"></span>'})}
-      ${field('Planiran R:R',`<div class="affix pre"><span>1 :</span><input type="number" id="f-rr" name="rr" step="0.1" min="0" inputmode="decimal" value="${esc(d.rr)}"></div>`,{for:'f-rr',hint:''})}
-      ${field('Dosežen R',`<div class="affix"><input type="number" id="f-r" name="r" step="0.01" inputmode="decimal" value="${esc(d.r)}" placeholder="0"><span>R</span></div>`,{for:'f-r',hint:'Loss = −1, BE = 0'})}
+      ${field('Planned R:R',`<div class="affix pre"><span>1 :</span><input type="number" id="f-rr" name="rr" step="0.1" min="0" inputmode="decimal" value="${esc(d.rr)}"></div>`,{for:'f-rr',hint:''})}
+      ${field('Achieved R',`<div class="affix"><input type="number" id="f-r" name="r" step="0.01" inputmode="decimal" value="${esc(d.r)}" placeholder="0"><span>R</span></div>`,{for:'f-r',hint:'Loss = −1, BE = 0'})}
       ${field('P&amp;L',`<div class="affix pre"><span id="pnlCur">${esc(cur(a))}</span><input type="number" id="f-pnl" name="pnl" step="0.01" inputmode="decimal" value="${esc(d.pnl)}" placeholder="0.00"></div>`,{for:'f-pnl',hint:'<span id="pnlHint"></span>'})}
     </div>
     <div class="fg g2 end">
-      ${field('Rezultat',seg('result',[['win','Win'],['loss','Loss'],['be','BE'],['missed','Edged']],d.result,'results','Rezultat'))}
-      <label class="check"><input type="checkbox" id="f-plan" name="followedPlan"${d.followedPlan!==false?' checked':''}><span class="box"></span><span>Sledil sem planu in pravilom</span></label>
+      ${field('Result',seg('result',[['win','Win'],['loss','Loss'],['be','BE'],['missed','Edged']],d.result,'results','Result'))}
+      <label class="check"><input type="checkbox" id="f-plan" name="followedPlan"${d.followedPlan!==false?' checked':''}><span class="box"></span><span>I followed the plan and the rules</span></label>
     </div>
-    ${field('Napake',`<div class="chips" role="group" aria-label="Napake">${MISTAKES.map(m=>`<label class="chip"><input type="checkbox" name="mistakes" value="${esc(m)}"${(d.mistakes||[]).includes(m)?' checked':''}><span>${esc(m)}</span></label>`).join('')}</div>`,{hint:'Označi, če si naredil kaj od tega. Na pregledu vidiš, koliko te napake stanejo.'})}
-    ${field('Zakaj sem vzel trejd',`<textarea id="f-reason" name="reason" rows="3" placeholder="Kateri pogoji so bili izpolnjeni? HTF kontekst, likvidnost, vstopni trigger…">${esc(d.reason)}</textarea>`,{for:'f-reason'})}
-    ${field('Lekcija po trejdu',`<textarea id="f-lesson" name="lesson" rows="2" placeholder="Kaj je šlo dobro, kaj bi naredil drugače?">${esc(d.lesson)}</textarea>`,{for:'f-lesson'})}
-    ${field('Opombe',`<textarea id="f-notes" name="notes" rows="2" placeholder="Karkoli še: emocije, management trejda, kaj si videl na grafu…">${esc(d.notes||'')}</textarea>`,{for:'f-notes'})}
-    <div class="field"><span class="lbl">Slike</span><div class="imgs" id="fImgs" hidden></div>
-      ${Store.canUpload?`<label class="drop" id="drop"><input type="file" id="f-files" accept="image/png,image/jpeg,image/webp,image/gif" multiple><span class="drop-ic">${ICON.upload}</span><span><b>Dodaj slike</b> · povleci sem, klikni ali prilepi s Ctrl+V</span><small>PNG, JPG, WebP ali GIF do 20 MB. Pod vsako sliko napiši, kaj kaže in zakaj si vstopil.</small></label>`:'<p class="muted">Nalaganje slik v tem pogledu ni na voljo.</p>'}
+    ${field('Mistakes',`<div class="chips" role="group" aria-label="Mistakes">${MISTAKES.map(m=>`<label class="chip"><input type="checkbox" name="mistakes" value="${esc(m)}"${(d.mistakes||[]).includes(m)?' checked':''}><span>${esc(m)}</span></label>`).join('')}</div>`,{hint:'Tick anything you did. The overview shows what these mistakes cost you.'})}
+    ${field('Why I took the trade',`<textarea id="f-reason" name="reason" rows="3" placeholder="Which conditions were met? HTF context, liquidity, entry trigger…">${esc(d.reason)}</textarea>`,{for:'f-reason'})}
+    ${field('Lesson after the trade',`<textarea id="f-lesson" name="lesson" rows="2" placeholder="What went well, what would you do differently?">${esc(d.lesson)}</textarea>`,{for:'f-lesson'})}
+    ${field('Notes',`<textarea id="f-notes" name="notes" rows="2" placeholder="Anything else: emotions, trade management, what you saw on the chart…">${esc(d.notes||'')}</textarea>`,{for:'f-notes'})}
+    <div class="field"><span class="lbl">Images</span><div class="imgs" id="fImgs" hidden></div>
+      ${Store.canUpload?`<label class="drop" id="drop"><input type="file" id="f-files" accept="image/png,image/jpeg,image/webp,image/gif" multiple><span class="drop-ic">${ICON.upload}</span><span><b>Add images</b> · drag them here, click or paste with Ctrl+V</span><small>PNG, JPG, WebP or GIF up to 20 MB. Write under each one what it shows and why you entered.</small></label>`:'<p class="muted">Image upload isn’t available in this view.</p>'}
     </div>
     <p class="form-warn" id="fWarn" role="status" hidden></p>
     <p class="form-err" id="fErr" role="alert" hidden></p>
   </div>
-  <div class="m-f"><button type="button" class="btn ghost" data-act="close">Prekliči</button><button type="submit" class="btn primary" id="fSave">${isNew?'Shrani trejd':'Shrani spremembe'}</button></div>
+  <div class="m-f"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn primary" id="fSave">${isNew?'Save trade':'Save changes'}</button></div>
   <datalist id="dl-sym">${syms.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
   <datalist id="dl-setup">${setups.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>
   </form>`,{guard:true,onClose:()=>{if(F)F.items.forEach(it=>{if(it.url)URL.revokeObjectURL(it.url);});F=null;}});
@@ -1782,7 +1786,7 @@ function openTradeForm(t,o){
   form.addEventListener('submit',e=>{e.preventDefault();saveTrade(form);});
   form.addEventListener('change',e=>{
     if(e.target.name==='result'){const v=e.target.value,rr=num(E('rr').value);E('r').value=v==='win'?(rr||''):v==='loss'?-1:0;if(v==='missed'){F.pnlManual=false;}recalcPnl(form);}
-    if(e.target.name==='accountId'){const na=S.accounts.find(x=>x.id===e.target.value);if(na){F.acc=na;const sub=$('#tfSub');if(sub)sub.textContent=`${na.name} · risk ${trimZeros(num(na.riskPct).toFixed(2))}% = ${money(riskAmtOf(na,na.riskPct),na,{dec:0})} na trejd`;const pc=$('#pnlCur');if(pc)pc.textContent=cur(na);updateRiskHint(form);recalcPnl(form);}}
+    if(e.target.name==='accountId'){const na=S.accounts.find(x=>x.id===e.target.value);if(na){F.acc=na;const sub=$('#tfSub');if(sub)sub.textContent=`${na.name} · risk ${trimZeros(num(na.riskPct).toFixed(2))}% = ${money(riskAmtOf(na,na.riskPct),na,{dec:0})} per trade`;const pc=$('#pnlCur');if(pc)pc.textContent=cur(na);updateRiskHint(form);recalcPnl(form);}}
   });
   form.addEventListener('input',e=>{
     const n=e.target.name;
@@ -1805,19 +1809,19 @@ function openTradeForm(t,o){
   form.addEventListener('input',()=>{updateWarn(form);updateSim(form);});form.addEventListener('change',()=>{updateWarn(form);updateSim(form);});
 }
 function updateRiskHint(form){const el=$('#riskAmt');if(el&&F)el.textContent='= '+money(riskAmtOf(F.acc,form.elements.riskPct.value),F.acc,{dec:0});}
-function updatePnlHint(form){const el=$('#pnlHint');if(!el||!F)return;el.innerHTML=F.pnlManual?'Vpisano ročno · <button type="button" class="link" data-act="pnl-auto">izračunaj iz R</button>':'Samodejno: R × risk';}
+function updatePnlHint(form){const el=$('#pnlHint');if(!el||!F)return;el.innerHTML=F.pnlManual?'Entered by hand · <button type="button" class="link" data-act="pnl-auto">calculate from R</button>':'Automatic: R × risk';}
 function updateWarn(form){
   const el=$('#fWarn');if(!el||!F)return;
   const E=n=>form.elements[n],a=F.acc,size=num(a.size),msgs=[];
   const rp=num(E('riskPct').value),ar=num(a.riskPct);
-  if(ar>0&&rp>ar+1e-9)msgs.push(`Risk ${trimZeros(rp.toFixed(2))}% je večji od tvojega pravila (${trimZeros(ar.toFixed(2))}%).`);
+  if(ar>0&&rp>ar+1e-9)msgs.push(`Risk ${trimZeros(rp.toFixed(2))}% is above your rule (${trimZeros(ar.toFixed(2))}%).`);
   const pnl=num(E('pnl').value),date=E('date').value,mine=S.trades.filter(t=>t.accountId===a.id&&t.id!==F.id);
   const lim=size*num(a.maxDailyPct)/100;
   if(lim>0&&date&&pnl<0){const day=mine.filter(t=>t.date===date).reduce((x,t)=>x+num(t.pnl),0)+pnl;
-    if(-day>=lim)msgs.push(`S tem trejdom je izguba dneva ${money(day,a,{dec:0})}, kar je čez dnevni limit ${money(lim,a,{dec:0})}.`);
-    else if(-day>=lim*.8)msgs.push(`Izguba dneva bo ${money(day,a,{dec:0})}, blizu dnevnega limita ${money(lim,a,{dec:0})}.`);}
+    if(-day>=lim)msgs.push(`With this trade the day’s loss is ${money(day,a,{dec:0})}, over the daily limit of ${money(lim,a,{dec:0})}.`);
+    else if(-day>=lim*.8)msgs.push(`The day’s loss will be ${money(day,a,{dec:0})}, close to the daily limit of ${money(lim,a,{dec:0})}.`);}
   const dd=num(a.maxDDPct);
-  if(dd>0&&pnl<0){const floor=size*(1-dd/100),bal=size+mine.reduce((x,t)=>x+num(t.pnl),0)+pnl;if(bal<=floor)msgs.push(`Stanje bi padlo na ${money(bal,a,{dec:0})}, pod DD mejo ${money(floor,a,{dec:0})}.`);}
+  if(dd>0&&pnl<0){const floor=size*(1-dd/100),bal=size+mine.reduce((x,t)=>x+num(t.pnl),0)+pnl;if(bal<=floor)msgs.push(`The balance would drop to ${money(bal,a,{dec:0})}, below the DD floor of ${money(floor,a,{dec:0})}.`);}
   el.innerHTML=msgs.map(esc).join('<br>');el.hidden=!msgs.length;
 }
 function recalcPnl(form){
@@ -1827,7 +1831,7 @@ function recalcPnl(form){
 }
 function renderFormImgs(){
   const box=$('#fImgs');if(!box||!F)return;const sf=$('#tradeForm');if(sf)setTimeout(()=>updateSim(sf),0);
-  box.innerHTML=F.items.map((it,i)=>`<div class="ftile"><div class="fthumb">${it.url?`<img src="${it.url}" alt="">`:`<img data-img="${esc(it.id)}" alt="">`}<span class="fnum">${i+1}</span><button type="button" class="ft-rm" data-act="rm-img" data-k="${it.k}" aria-label="Odstrani sliko ${i+1}">${ICON.x}</button></div><textarea id="cap-${it.k}" data-cap="${it.k}" rows="3" aria-label="Opis slike ${i+1}" placeholder="Kaj kaže ta slika? HTF kontekst, vstop, izhod…">${esc(it.caption)}</textarea></div>`).join('');
+  box.innerHTML=F.items.map((it,i)=>`<div class="ftile"><div class="fthumb">${it.url?`<img src="${it.url}" alt="">`:`<img data-img="${esc(it.id)}" alt="">`}<span class="fnum">${i+1}</span><button type="button" class="ft-rm" data-act="rm-img" data-k="${it.k}" aria-label="Remove image ${i+1}">${ICON.x}</button></div><textarea id="cap-${it.k}" data-cap="${it.k}" rows="3" aria-label="Image ${i+1} description" placeholder="What does this image show? HTF context, entry, exit…">${esc(it.caption)}</textarea></div>`).join('');
   box.hidden=!F.items.length;hydrate(box);
 }
 function addFiles(files){
@@ -1838,9 +1842,9 @@ function addFiles(files){
     F.items.push({k:uid(),file:f,url:URL.createObjectURL(f),caption:''});added++;
   });
   renderFormImgs();
-  if(big)toast('Slika je večja od 20 MB. Zmanjšaj jo in poskusi znova.','err');
-  else if(bad)toast('Dodaš lahko samo slike PNG, JPG, WebP ali GIF.','err');
-  else if(added)toast(added===1?'Slika dodana · napiši, kaj kaže':added+' slike dodane');
+  if(big)toast('The image is larger than 20 MB. Make it smaller and try again.','err');
+  else if(bad)toast('You can only add PNG, JPG, WebP or GIF images.','err');
+  else if(added)toast(added===1?'Image added · write what it shows':added+' images added');
 }
 function removeFormImg(k){
   if(!F)return;const i=F.items.findIndex(x=>x.k===k);if(i<0)return;
@@ -1851,17 +1855,17 @@ async function saveTrade(form){
   if(!F||F.busy)return;
   const E=n=>form.elements[n],err=$('#fErr'),btn=$('#fSave'),label=btn.textContent;
   const data={date:E('date').value,time:E('time').value,symbol:E('symbol').value.trim().toUpperCase(),direction:E('direction').value||'long',session:E('session').value||'',setup:E('setup').value.trim(),grade:E('grade').value||'',riskPct:num(E('riskPct').value),rr:num(E('rr').value),result:E('result').value||'',r:num(E('r').value),pnl:Math.round(num(E('pnl').value)*100)/100,followedPlan:E('followedPlan').checked,reason:E('reason').value.trim(),lesson:E('lesson').value.trim(),notes:E('notes').value.trim(),mistakes:$$('input[name=mistakes]:checked',form).map(x=>x.value),confluences:$$('input[name=conf]:checked',form).map(x=>x.value),ttype:E('ttype').value||''};
-  const miss=[];if(!data.date)miss.push('datum');if(!data.symbol)miss.push('simbol');if(!data.grade)miss.push('oceno setupa');if(!data.result)miss.push('rezultat');
-  if(miss.length){err.textContent='Manjka še: '+miss.join(', ')+'.';err.hidden=false;return;}
+  const miss=[];if(!data.date)miss.push('date');if(!data.symbol)miss.push('symbol');if(!data.grade)miss.push('setup grade');if(!data.result)miss.push('result');
+  if(miss.length){err.textContent='Still missing: '+miss.join(', ')+'.';err.hidden=false;return;}
   err.hidden=true;F.busy=true;btn.disabled=true;
   const f=F;
   try{
     const pend=f.items.filter(i=>i.file);let n=0;
     for(const it of f.items){
-      if(!it.file)continue;n++;btn.textContent=`Nalagam sliko ${n}/${pend.length}…`;
+      if(!it.file)continue;n++;btn.textContent=`Uploading image ${n}/${pend.length}…`;
       it.id=await withRetry(()=>Store.upload(it.file));it.file=null;
     }
-    btn.textContent='Shranjujem…';
+    btn.textContent='Saving…';
     const now=Date.now();
     const doc=Object.assign({},data,{accountId:f.acc.id,images:f.items.map(i=>Object.assign({id:i.id,caption:(i.caption||'').trim()},i.entryX!=null?{entryX:i.entryX}:{})),createdAt:f.orig&&f.orig.createdAt||now,updatedAt:now});
     if(f.orig&&f.orig.example)doc.example=true;
@@ -1869,7 +1873,7 @@ async function saveTrade(form){
     const removed=f.removed.slice(),reopen=f.reopen,id=f.id,wasNew=f.isNew,moved=f.orig&&f.orig.accountId!==f.acc.id?f.acc:null;
     closeLayer(form.closest('.layer'));
     removed.forEach(x=>Store.dropImage(x));
-    toast(moved?`Trejd prestavljen na račun ${moved.name}`:wasNew?'Trejd shranjen':'Spremembe shranjene');
+    toast(moved?`Trade moved to ${moved.name}`:wasNew?'Trade saved':'Changes saved');
     render();if(reopen)openTrade(id);
   }catch(e){err.textContent=errMsg(e);err.hidden=false;btn.textContent=label;btn.disabled=false;f.busy=false;renderFormImgs();}
 }
@@ -1878,10 +1882,10 @@ async function deleteTrade(id,L){
   const st=D&&D.id===id?D:null;
   const imgs=(st?st.t.images:(t.images||[])).slice();
   (t.images||[]).forEach(im=>{if(!imgs.some(x=>x.id===im.id))imgs.push(im);});
-  const ok=await askConfirm({title:'Izbrišem ta trejd?',body:`${t.symbol} · ${fmtDate(t.date,true)}.${imgs.length?' Izbrišejo se tudi slike ('+imgs.length+').':''} Tega ni mogoče razveljaviti.`});
+  const ok=await askConfirm({title:'Delete this trade?',body:`${t.symbol} · ${fmtDate(t.date,true)}.${imgs.length?' Its images are deleted too ('+imgs.length+').':''} This can’t be undone.`});
   if(!ok)return;
   if(st){st.deleted=true;clearTimeout(st.timer);if(st.saving)await st.saving;}
-  try{await Store.remove('trades',id);dropLocal('trades',id);if(L)closeLayer(L);imgs.forEach(im=>Store.dropImage(im.id));toast('Trejd izbrisan');render();}
+  try{await Store.remove('trades',id);dropLocal('trades',id);if(L)closeLayer(L);imgs.forEach(im=>Store.dropImage(im.id));toast('Trade deleted');render();}
   catch(e){if(st)st.deleted=false;toast(errMsg(e),'err');}
 }
 
@@ -1890,30 +1894,30 @@ function openAccountForm(a){
   const isNew=!a;
   const d=a?Object.assign({},a):{name:'',firm:'',phase:'Challenge',size:100000,currency:'USD',riskPct:1,maxDailyPct:5,maxDDPct:10,targetPct:10,defaultRR:2};
   const L=openLayer(`<form class="modal" id="accForm" novalidate role="dialog" aria-modal="true" aria-labelledby="af-t" autocomplete="off">
-  <div class="m-h"><div><h3 id="af-t">${isNew?'Nov račun':'Uredi račun'}</h3><p class="muted">Pravila tvojega funded računa. Iz njih se računa risk na trejd in koliko prostora ti še ostane.</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Zapri">${ICON.x}</button></div>
+  <div class="m-h"><div><h3 id="af-t">${isNew?'New account':'Edit account'}</h3><p class="muted">Your funded account rules. They set your risk per trade and how much room you have left.</p></div><button type="button" class="icon-btn" data-act="close" aria-label="Close">${ICON.x}</button></div>
   <div class="m-b form">
     <div class="fg g2">
-      ${field('Ime računa',`<input type="text" id="a-name" name="name" value="${esc(d.name)}" placeholder="npr. FTMO 100k #1" required${isNew?' autofocus':''}>`,{for:'a-name'})}
-      ${field('Prop firma',`<input type="text" id="a-firm" name="firm" value="${esc(d.firm)}" placeholder="FTMO, FundedNext, The5ers…">`,{for:'a-firm'})}
+      ${field('Account name',`<input type="text" id="a-name" name="name" value="${esc(d.name)}" placeholder="e.g. FTMO 100k #1" required${isNew?' autofocus':''}>`,{for:'a-name'})}
+      ${field('Prop firm',`<input type="text" id="a-firm" name="firm" value="${esc(d.firm)}" placeholder="FTMO, FundedNext, The5ers…">`,{for:'a-firm'})}
     </div>
-    ${field('Faza',seg('phase',PHASES.map(p=>[p,p]),d.phase,'','Faza'))}
+    ${field('Phase',seg('phase',PHASES.map(p=>[p,p]),d.phase,'','Phase'))}
     <div class="fg g2">
-      ${field('Velikost računa',`<div class="affix pre"><span id="a-cur-sym">${esc(cur(d))}</span><input type="number" id="a-size" name="size" min="0" step="1000" inputmode="decimal" value="${esc(d.size)}" required></div>`,{for:'a-size'})}
-      ${field('Valuta',`<select id="a-cur" name="currency">${Object.keys(CUR).map(c=>`<option value="${c}"${d.currency===c?' selected':''}>${c} (${CUR[c]})</option>`).join('')}</select>`,{for:'a-cur'})}
+      ${field('Account size',`<div class="affix pre"><span id="a-cur-sym">${esc(cur(d))}</span><input type="number" id="a-size" name="size" min="0" step="1000" inputmode="decimal" value="${esc(d.size)}" required></div>`,{for:'a-size'})}
+      ${field('Currency',`<select id="a-cur" name="currency">${Object.keys(CUR).map(c=>`<option value="${c}"${d.currency===c?' selected':''}>${c} (${CUR[c]})</option>`).join('')}</select>`,{for:'a-cur'})}
     </div>
     <div class="fg g2">
-      ${field('Risk na trejd',`<div class="affix"><input type="number" id="a-risk" name="riskPct" step="0.05" min="0" inputmode="decimal" value="${esc(d.riskPct)}"><span>%</span></div>`,{for:'a-risk'})}
-      ${field('Ciljni R:R',`<div class="affix pre"><span>1 :</span><input type="number" id="a-rr" name="defaultRR" step="0.1" min="0" inputmode="decimal" value="${esc(d.defaultRR)}"></div>`,{for:'a-rr'})}
+      ${field('Risk per trade',`<div class="affix"><input type="number" id="a-risk" name="riskPct" step="0.05" min="0" inputmode="decimal" value="${esc(d.riskPct)}"><span>%</span></div>`,{for:'a-risk'})}
+      ${field('Target R:R',`<div class="affix pre"><span>1 :</span><input type="number" id="a-rr" name="defaultRR" step="0.1" min="0" inputmode="decimal" value="${esc(d.defaultRR)}"></div>`,{for:'a-rr'})}
     </div>
     <div class="fg g3">
-      ${field('Max dnevna izguba',`<div class="affix"><input type="number" id="a-daily" name="maxDailyPct" step="0.5" min="0" inputmode="decimal" value="${esc(d.maxDailyPct)}"><span>%</span></div>`,{for:'a-daily'})}
+      ${field('Max daily loss',`<div class="affix"><input type="number" id="a-daily" name="maxDailyPct" step="0.5" min="0" inputmode="decimal" value="${esc(d.maxDailyPct)}"><span>%</span></div>`,{for:'a-daily'})}
       ${field('Max drawdown',`<div class="affix"><input type="number" id="a-dd" name="maxDDPct" step="0.5" min="0" inputmode="decimal" value="${esc(d.maxDDPct)}"><span>%</span></div>`,{for:'a-dd'})}
-      ${field('Profit target',`<div class="affix"><input type="number" id="a-target" name="targetPct" step="0.5" min="0" inputmode="decimal" value="${esc(d.targetPct)}"><span>%</span></div>`,{for:'a-target',hint:'0 = brez cilja (funded)'})}
+      ${field('Profit target',`<div class="affix"><input type="number" id="a-target" name="targetPct" step="0.5" min="0" inputmode="decimal" value="${esc(d.targetPct)}"><span>%</span></div>`,{for:'a-target',hint:'0 = no target (funded)'})}
     </div>
     <div class="acc-prev" id="accPrev"></div>
     <p class="form-err" id="aErr" role="alert" hidden></p>
   </div>
-  <div class="m-f">${isNew?'':`<button type="button" class="btn ghost danger" data-act="del-account" data-id="${esc(a.id)}">${ICON.trash}Izbriši račun</button>`}<div class="m-f-r"><button type="button" class="btn ghost" data-act="close">Prekliči</button><button type="submit" class="btn primary" id="aSave">${isNew?'Dodaj račun':'Shrani'}</button></div></div>
+  <div class="m-f">${isNew?'':`<button type="button" class="btn ghost danger" data-act="del-account" data-id="${esc(a.id)}">${ICON.trash}Delete account</button>`}<div class="m-f-r"><button type="button" class="btn ghost" data-act="close">Cancel</button><button type="submit" class="btn primary" id="aSave">${isNew?'Add account':'Save'}</button></div></div>
   </form>`,{guard:true});
   const form=L.querySelector('#accForm');
   form.addEventListener('submit',e=>{e.preventDefault();saveAccount(form,a||null);});
@@ -1925,43 +1929,43 @@ function accPreview(form){
   const E=n=>form.elements[n],a={currency:E('currency').value},s=num(E('size').value);
   $('#a-cur-sym').textContent=cur(a);
   const dd=num(E('maxDDPct').value),tg=num(E('targetPct').value);
-  const items=[['Risk na trejd',money(s*num(E('riskPct').value)/100,a,{dec:0})],['Dnevni limit',money(s*num(E('maxDailyPct').value)/100,a,{dec:0})],['DD meja',dd>0?money(s*(1-dd/100),a,{dec:0}):'—'],['Cilj',tg>0?money(s*(1+tg/100),a,{dec:0}):'—']];
+  const items=[['Risk per trade',money(s*num(E('riskPct').value)/100,a,{dec:0})],['Daily limit',money(s*num(E('maxDailyPct').value)/100,a,{dec:0})],['DD floor',dd>0?money(s*(1-dd/100),a,{dec:0}):'—'],['Target',tg>0?money(s*(1+tg/100),a,{dec:0}):'—']];
   $('#accPrev').innerHTML=items.map(([k,v])=>`<div><span class="lbl">${k}</span><b>${v}</b></div>`).join('');
 }
 async function saveAccount(form,orig){
   const E=n=>form.elements[n],err=$('#aErr'),btn=$('#aSave');
   const d={name:E('name').value.trim(),firm:E('firm').value.trim(),phase:E('phase').value||'Challenge',size:num(E('size').value),currency:E('currency').value||'USD',riskPct:num(E('riskPct').value),defaultRR:num(E('defaultRR').value),maxDailyPct:num(E('maxDailyPct').value),maxDDPct:num(E('maxDDPct').value),targetPct:num(E('targetPct').value)};
-  if(!d.name||!(d.size>0)){err.textContent=!d.name?'Vpiši ime računa.':'Vpiši velikost računa.';err.hidden=false;return;}
+  if(!d.name||!(d.size>0)){err.textContent=!d.name?'Enter the account name.':'Enter the account size.';err.hidden=false;return;}
   err.hidden=true;btn.disabled=true;
   const id=orig?orig.id:uid(),now=Date.now();
   const doc=Object.assign({},d,{createdAt:orig&&orig.createdAt||now,updatedAt:now});if(orig&&orig.example)doc.example=true;
   try{
     await Store.put('accounts',id,doc);upsertLocal('accounts',id,doc);
     if(!orig){S.activeId=id;LS.set('fj.active',id);}
-    closeLayer(form.closest('.layer'));toast(orig?'Račun posodobljen':'Račun dodan');render();
+    closeLayer(form.closest('.layer'));toast(orig?'Account updated':'Account added');render();
   }catch(e){err.textContent=errMsg(e);err.hidden=false;btn.disabled=false;}
 }
 async function deleteAccount(id,L){
   const a=S.accounts.find(x=>x.id===id);if(!a)return;
   const T=accTrades(id);
-  const ok=await askConfirm({title:`Izbrišem račun ${a.name}?`,body:T.length?`Izbrišejo se tudi vsi trejdi na njem (${T.length}) in njihove slike. Tega ni mogoče razveljaviti.`:'Tega ni mogoče razveljaviti.'});
+  const ok=await askConfirm({title:`Delete account ${a.name}?`,body:T.length?`All its trades (${T.length}) and their images are deleted too. This can’t be undone.`:'This can’t be undone.'});
   if(!ok)return;
   try{
     for(const t of T){await Store.remove('trades',t.id);dropLocal('trades',t.id);(t.images||[]).forEach(im=>Store.dropImage(im.id));}
     for(const d of S.days.filter(x=>x.accountId===id)){await Store.remove('days',d.id);dropLocal('days',d.id);}
     await Store.remove('accounts',id);dropLocal('accounts',id);
-    if(L)closeLayer(L);toast('Račun izbrisan');render();
+    if(L)closeLayer(L);toast('Account deleted');render();
   }catch(e){toast(errMsg(e),'err');}
 }
 async function clearExamples(){
   const T=S.trades.filter(t=>t.example),A=S.accounts.filter(a=>a.example);
-  const ok=await askConfirm({title:'Izbrišem primere?',body:`Odstranim primer računa in ${T.length} ${plural(T.length)}. Tvoji računi in trejdi ostanejo.`});
+  const ok=await askConfirm({title:'Delete the examples?',body:`This removes the example account and ${T.length} ${plural(T.length)}. Your accounts and trades stay.`});
   if(!ok)return;
   try{
     for(const t of T){await Store.remove('trades',t.id);dropLocal('trades',t.id);(t.images||[]).forEach(im=>Store.dropImage(im.id));}
     for(const d of S.days.filter(x=>x.example||A.some(a=>a.id===x.accountId))){await Store.remove('days',d.id);dropLocal('days',d.id);}
     for(const a of A){await Store.remove('accounts',a.id);dropLocal('accounts',a.id);}
-    toast('Primeri izbrisani');render();
+    toast('Examples deleted');render();
   }catch(e){toast(errMsg(e),'err');}
 }
 
@@ -2030,7 +2034,7 @@ function hideIntro(){if(introGone)return;introGone=true;intro.classList.add('out
 function introTick(){if(!introGone&&Date.now()-introT0>=INTRO_MIN&&ready())hideIntro();}
 if(intro){
   const sub=$('#introSub');
-  try{sub.textContent='Funded Journal · '+new Intl.DateTimeFormat('sl-SI',{weekday:'long',day:'numeric',month:'long'}).format(new Date());}catch(e){}
+  try{sub.textContent='Funded Journal · '+new Intl.DateTimeFormat('en-US',{weekday:'long',day:'numeric',month:'long'}).format(new Date());}catch(e){}
   const box=$('#introChart'),n=window.innerWidth<600?18:30;let p=30;const c=[];
   for(let i=0;i<n;i++){const o=p,cl=p+(Math.random()*15-5.5),h=Math.max(o,cl)+1+Math.random()*5,l=Math.min(o,cl)-1-Math.random()*5;c.push({o,c:cl,h,l});p=cl;}
   const lo=Math.min(...c.map(x=>x.l)),hi=Math.max(...c.map(x=>x.h)),Y=v=>4+(v-lo)/(hi-lo||1)*90;
